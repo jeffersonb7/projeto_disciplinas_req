@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Plataforma Elo — protótipo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.card{background:#fff;border:1px solid #DDE2DB;border-radius:14px;padding:20px}
+.btn{font:600 14px 'Hanken Grotesk',system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #0E5A52;background:#0E5A52;color:#fff;cursor:pointer}
+.btn:hover{background:#0A4640}
+.btn.s{background:#fff;color:#0E5A52}.btn.s:hover{background:#E4F0ED}
+.btn.d{background:#fff;color:#B3261E;border-color:#B3261E}.btn.d:hover{background:#FCEAE8}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px}
+.in{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #7A8983;border-radius:10px;font:400 15px 'Hanken Grotesk',system-ui,sans-serif;background:#fff;color:#16231F}
+textarea.in{min-height:96px;resize:vertical}
+.in:focus,.btn:focus-visible,.pill:focus-visible,.tab:focus-visible{outline:3px solid #E0A526;outline-offset:2px}
+.lb{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:#E7EDE9;color:#2B3B36}
+.chip.ok{background:#DDF1E6;color:#145B38}.chip.wr{background:#FCEFD0;color:#7A4E00}.chip.er{background:#FBE0DD;color:#8F1C15}.chip.in2{background:#DCE9F7;color:#174A80}
+.pill,.tab{font:600 14px 'Hanken Grotesk',system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #C8D0CB;background:#fff;color:#16231F;cursor:pointer}
+.pill:hover,.tab:hover{background:#E4F0ED}
+.pill.on{background:#0E5A52;color:#fff;border-color:#0E5A52}
+.tab{border-radius:10px 10px 0 0;border-bottom:none;background:transparent;border-color:transparent}
+.tab.on{background:#F4F5F1;border-color:#DDE2DB;color:#0E5A52}
+.uc{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0E5A52;margin:0 0 6px}
+.h{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.15}
+.mut{color:#5A6762}
+.alert{border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45}
+.alert.er{background:#FBE0DD;color:#6F130E}.alert.wr{background:#FCEFD0;color:#5E3C00}.alert.ok{background:#DDF1E6;color:#0F4A2D}.alert.in2{background:#DCE9F7;color:#123A66}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+ul.pl{margin:6px 0 0;padding-left:20px;line-height:1.55}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F4F5F1;color:#16231F;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;line-height:1.5">
+
+<header style="background:#fff;border-bottom:1px solid #DDE2DB">
+ <div style="max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;position:relative">
+  <div style="display:flex;align-items:center;gap:10px">
+   <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="12" cy="17" r="9" stroke="#0E5A52" stroke-width="4"/><circle cx="22" cy="17" r="9" stroke="#E0A526" stroke-width="4"/></svg>
+   <span class="h" style="font-size:26px;font-weight:700;color:#0E5A52">Elo</span>
+  </div>
+  <div role="group" aria-label="Perfil em demonstração" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+   <span class="mut" style="font-size:13px">Ver como:</span>
+   <sc-for list="{{roles}}" as="r" hint-placeholder-count="4"><button class="{{ r.cls }}" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for>
+  </div>
+  <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+   <button class="btn s sm" onClick="{{ toggleBell }}" aria-expanded="{{ bell }}">Notificações · {{ noteCount }}</button>
+   <button class="btn s sm" onClick="{{ reset }}">Reiniciar demo</button>
+  </div>
+  <sc-if value="{{ bell }}" hint-placeholder-val="{{ false }}">
+   <div class="card" style="position:absolute;right:20px;top:64px;width:340px;max-width:calc(100% - 40px);z-index:20;box-shadow:0 10px 30px rgba(22,35,31,.15)">
+    <p style="margin:0 0 8px;font-weight:700">Notificações — {{ roleName }}</p>
+    <sc-if value="{{ noNotes }}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin:0">Nada por aqui ainda. As ações dos outros perfis aparecem neste painel.</p></sc-if>
+    <sc-for list="{{ myNotes }}" as="n" hint-placeholder-count="2"><p style="margin:0;padding:8px 0;border-top:1px solid #DDE2DB;font-size:14px">{{ n.text }}</p></sc-for>
+   </div>
+  </sc-if>
+ </div>
+ <nav aria-label="Navegação principal" style="max-width:1120px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:4px">
+  <sc-for list="{{nav}}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for>
+ </nav>
+</header>
+
+<main style="max-width:1120px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:20px">
+
+<!-- ================= ALUNO: MURAL (UC 02) ================= -->
+<sc-if value="{{ s.mural }}" hint-placeholder-val="{{ true }}">
+ <div>
+  <p class="uc">UC 02 · RF2 · Aluno</p>
+  <h1 class="h" style="font-size:34px">Mural de Desafios</h1>
+  <p class="mut" style="margin:8px 0 0;max-width:640px">Problemas reais de empresas e ONGs que podem virar o seu TCC. Busque por palavra-chave e filtre por curso ou tipo de problema.</p>
+ </div>
+ <div class="card g2" style="align-items:end">
+  <div><label class="lb" for="q">Palavra-chave</label><input id="q" class="in" value="{{ q }}" onInput="{{ onQ }}" placeholder="Ex.: doações, água, identidade visual"></div>
+  <div><label class="lb" for="cs">Curso</label><select id="cs" class="in" value="{{ course }}" onChange="{{ onCourse }}"><option value="">Todos os cursos</option><sc-for list="{{courses}}" as="o"><option value="{{ o }}">{{ o }}</option></sc-for></select></div>
+  <div><label class="lb" for="ts">Tipo de problema</label><select id="ts" class="in" value="{{ type }}" onChange="{{ onType }}"><option value="">Todos os tipos</option><sc-for list="{{types}}" as="o"><option value="{{ o }}">{{ o }}</option></sc-for></select></div>
+  <button class="btn s" onClick="{{ clearFilters }}">Limpar filtros</button>
+ </div>
+ <sc-if value="{{ mural.empty }}" hint-placeholder-val="{{ false }}">
+  <div class="card" style="text-align:center;padding:40px 20px">
+   <p class="h" style="font-size:20px;font-weight:600">Nenhum desafio compatível com os filtros aplicados</p>
+   <p class="mut" style="margin:8px 0 16px">Tente outro termo ou remova algum filtro.</p>
+   <button class="btn" onClick="{{ clearFilters }}">Limpar filtros</button>
+  </div>
+ </sc-if>
+ <p class="mut" style="margin:0" aria-live="polite">{{ mural.count }}</p>
+ <div class="g2">
+  <sc-for list="{{ mural.list }}" as="c" hint-placeholder-count="3">
+   <article class="card" style="display:flex;flex-direction:column;gap:10px">
+    <div class="row" style="gap:6px"><span class="chip">{{ c.course }}</span><span class="chip in2">{{ c.type }}</span></div>
+    <h2 class="h" style="font-size:20px">{{ c.title }}</h2>
+    <p class="mut" style="margin:0;font-size:14px">{{ c.org }}</p>
+    <p style="margin:0;flex:1">{{ c.short }}</p>
+    <button class="btn" onClick="{{ c.open }}">Ver detalhes</button>
+   </article>
+  </sc-for>
+ </div>
+</sc-if>
+
+<!-- ================= ALUNO: DETALHE (UC 02 / UC 03) ================= -->
+<sc-if value="{{ s.detalhe }}" hint-placeholder-val="{{ false }}">
+ <div><button class="btn s sm" onClick="{{ go.mural }}">← Voltar ao mural</button></div>
+ <div class="row" style="align-items:flex-start;gap:16px">
+  <div class="card" style="display:flex;flex-direction:column;gap:14px;flex:2 1 460px;min-width:0">
+   <div><p class="uc">UC 02 · RF2 — detalhes do desafio</p><h1 class="h" style="font-size:30px">{{ det.title }}</h1><p class="mut" style="margin:6px 0 0">{{ det.org }}</p></div>
+   <div class="row" style="gap:6px"><span class="chip">{{ det.course }}</span><span class="chip in2">{{ det.type }}</span><span class="chip ok">{{ det.status }}</span></div>
+   <div><h2 class="h" style="font-size:17px">Descrição do problema</h2><p style="margin:6px 0 0">{{ det.desc }}</p></div>
+   <div><h2 class="h" style="font-size:17px">Requisitos</h2><ul class="pl"><sc-for list="{{ det.reqs }}" as="r"><li>{{ r }}</li></sc-for></ul></div>
+   <div><h2 class="h" style="font-size:17px">Dados disponibilizados</h2><p style="margin:6px 0 0">{{ det.data }}</p></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px;flex:1 1 280px;min-width:0">
+   <p class="uc" style="margin:0">UC 03 · RF3</p>
+   <h2 class="h" style="font-size:20px">Quer resolver este desafio?</h2>
+   <p class="mut" style="margin:0;font-size:14px">Sua candidatura passa pela escolha da organização e pela validação acadêmica do orientador (RN1).</p>
+   <sc-if value="{{ det.blocked }}" hint-placeholder-val="{{ false }}"><div class="alert wr" role="alert"><strong>Candidatura bloqueada (RN4).</strong> Você só pode participar de um desafio ativo por vez. Conclua ou desista do projeto atual para se candidatar a outro.</div></sc-if>
+   <sc-if value="{{ det.applied }}" hint-placeholder-val="{{ false }}"><div class="alert ok">Você já se candidatou a este desafio. Acompanhe em “Minhas candidaturas”.</div></sc-if>
+   <button class="btn" onClick="{{ applyStart }}" disabled="{{ det.applied }}">Candidatar-se</button>
+  </div>
+ </div>
+</sc-if>
+
+<!-- ================= ALUNO: CANDIDATURA (UC 03) ================= -->
+<sc-if value="{{ s.candidatar }}" hint-placeholder-val="{{ false }}">
+ <div style="max-width:720px;display:flex;flex-direction:column;gap:16px">
+  <div><p class="uc">UC 03 · RF3 · Aluno</p><h1 class="h" style="font-size:30px">Candidatar-se a “{{ det.title }}”</h1><p class="mut" style="margin:6px 0 0">{{ det.org }}</p></div>
+  <form class="card" style="display:flex;flex-direction:column;gap:16px" onSubmit="{{ sendApply }}">
+   <div><label class="lb" for="aj">Por que este desafio te interessa?</label><textarea id="aj" class="in" value="{{ form.just }}" onInput="{{ fld.just }}"></textarea></div>
+   <div><label class="lb" for="as">Resumo das suas competências relevantes</label><textarea id="as" class="in" value="{{ form.skills }}" onInput="{{ fld.skills }}"></textarea></div>
+   <sc-if value="{{ form.err }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">{{ form.err }}</div></sc-if>
+   <div class="row"><button type="submit" class="btn">Confirmar envio</button><button type="button" class="btn s" onClick="{{ go.detalhe }}">Cancelar</button></div>
+  </form>
+ </div>
+</sc-if>
+
+<!-- ================= ALUNO: MINHAS CANDIDATURAS ================= -->
+<sc-if value="{{ s.minhas }}" hint-placeholder-val="{{ false }}">
+ <div><p class="uc">RF3 · RF10 · Aluno</p><h1 class="h" style="font-size:34px">Minhas candidaturas</h1></div>
+ <sc-if value="{{ myApps.empty }}" hint-placeholder-val="{{ false }}"><div class="card"><p style="margin:0">Você ainda não se candidatou a nenhum desafio. <button class="btn sm" onClick="{{ go.mural }}">Ir ao mural</button></p></div></sc-if>
+ <sc-for list="{{ myApps.list }}" as="a" hint-placeholder-count="1">
+  <div class="card row" style="justify-content:space-between">
+   <div><h2 class="h" style="font-size:18px">{{ a.title }}</h2><p class="mut" style="margin:4px 0 0;font-size:14px">{{ a.org }}</p></div>
+   <span class="{{ a.chipCls }}">{{ a.statusTxt }}</span>
+  </div>
+ </sc-for>
+</sc-if>
+
+<!-- ================= ALUNO: CERTIFICADO (UC 11 / UC 12) ================= -->
+<sc-if value="{{ s.cert }}" hint-placeholder-val="{{ false }}">
+ <div><p class="uc">UC 11 · UC 12 · RF8 · RF9 · Aluno</p><h1 class="h" style="font-size:34px">Meu certificado de impacto</h1></div>
+ <sc-if value="{{ noCert }}" hint-placeholder-val="{{ false }}">
+  <div class="card"><p style="margin:0;max-width:560px">Seu certificado é emitido automaticamente quando a empresa/ONG aprova a entrega final (RN2). Ainda não há certificado emitido.</p></div>
+ </sc-if>
+ <sc-if value="{{ hasCert }}" hint-placeholder-val="{{ false }}">
+  <div class="card" style="max-width:760px;border:2px solid #0E5A52;padding:36px;display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center">
+   <svg width="44" height="44" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="12" cy="17" r="9" stroke="#0E5A52" stroke-width="3"/><circle cx="22" cy="17" r="9" stroke="#E0A526" stroke-width="3"/></svg>
+   <p class="uc" style="margin:0">Certificado de Impacto · Plataforma Elo</p>
+   <p class="h" style="font-size:34px;font-weight:700">{{ myCert.name }}</p>
+   <p style="margin:0;max-width:520px">concluiu com aprovação o desafio <strong>{{ myCert.title }}</strong>, proposto por {{ myCert.org }}, como parte do Trabalho de Conclusão de Curso.</p>
+   <p class="mut" style="margin:0;font-size:14px">{{ myCert.curso }} · Matrícula {{ myCert.matricula }} · Emitido em {{ myCert.date }}</p>
+   <p style="margin:0;font-family:ui-monospace,Menlo,monospace;font-weight:700;background:#DDEEEA;padding:8px 14px;border-radius:8px">Código de verificação: {{ myCert.code }}</p>
+   <div class="row" style="justify-content:center"><button class="btn" onClick="{{ openShare }}">Compartilhar</button><button class="btn s" onClick="{{ download }}">Baixar PDF</button></div>
+  </div>
+ </sc-if>
+ <sc-if value="{{ share }}" hint-placeholder-val="{{ false }}">
+  <div class="card" style="max-width:760px;display:flex;flex-direction:column;gap:12px" role="dialog" aria-label="Compartilhar certificado">
+   <p class="uc" style="margin:0">UC 12 · RF9</p>
+   <h2 class="h" style="font-size:20px">Compartilhar certificado</h2>
+   <div class="row"><button class="btn s" onClick="{{ shareLI }}">Publicar no LinkedIn</button><button class="btn s" onClick="{{ shareLink }}">Copiar link público de verificação</button><button class="btn s" onClick="{{ closeShare }}">Fechar</button></div>
+   <p class="mut" style="margin:0;font-size:13px">No produto real, o LinkedIn abre com título, emissor e o link de verificação já preenchidos.</p>
+  </div>
+ </sc-if>
+</sc-if>
+
+<!-- ================= EMPRESA: DESAFIOS ================= -->
+<sc-if value="{{ s.desafios }}" hint-placeholder-val="{{ false }}">
+ <div class="row" style="justify-content:space-between">
+  <div><p class="uc">RF1 · Empresa / ONG</p><h1 class="h" style="font-size:34px">Meus desafios</h1></div>
+  <button class="btn" onClick="{{ go.novo }}">Cadastrar novo desafio</button>
+ </div>
+ <sc-for list="{{ ownList }}" as="c" hint-placeholder-count="2">
+  <div class="card row" style="justify-content:space-between">
+   <div style="flex:1;min-width:240px"><h2 class="h" style="font-size:19px">{{ c.title }}</h2><p class="mut" style="margin:4px 0 0;font-size:14px">{{ c.course }} · {{ c.type }} · {{ c.candText }}</p></div>
+   <span class="{{ c.chipCls }}">{{ c.status }}</span>
+   <button class="btn s" onClick="{{ c.open }}">Ver candidatos</button>
+  </div>
+ </sc-for>
+</sc-if>
+
+<!-- ================= EMPRESA: NOVO DESAFIO (UC 01) ================= -->
+<sc-if value="{{ s.novo }}" hint-placeholder-val="{{ false }}">
+ <div style="max-width:760px;display:flex;flex-direction:column;gap:16px">
+  <div><p class="uc">UC 01 · RF1 · Empresa / ONG</p><h1 class="h" style="font-size:34px">Cadastrar novo desafio</h1><p class="mut" style="margin:8px 0 0">Descreva o problema real que você gostaria de ver resolvido por um aluno, com acompanhamento de um professor orientador.</p></div>
+  <form class="card" style="display:flex;flex-direction:column;gap:16px" onSubmit="{{ publish }}">
+   <div><label class="lb" for="nt">Título *</label><input id="nt" class="in" value="{{ nf.title }}" onInput="{{ fn.title }}"></div>
+   <div><label class="lb" for="nd">Descrição do problema *</label><textarea id="nd" class="in" value="{{ nf.desc }}" onInput="{{ fn.desc }}"></textarea></div>
+   <div><label class="lb" for="nr">Requisitos * (um por linha)</label><textarea id="nr" class="in" value="{{ nf.reqs }}" onInput="{{ fn.reqs }}"></textarea></div>
+   <div class="g2">
+    <div><label class="lb" for="nc">Curso / área desejada *</label><select id="nc" class="in" value="{{ nf.course }}" onChange="{{ fn.course }}"><option value="">Selecione</option><sc-for list="{{courses}}" as="o"><option value="{{ o }}">{{ o }}</option></sc-for></select></div>
+    <div><label class="lb" for="nk">Tipo de problema</label><select id="nk" class="in" value="{{ nf.type }}" onChange="{{ fn.type }}"><sc-for list="{{types}}" as="o"><option value="{{ o }}">{{ o }}</option></sc-for></select></div>
+   </div>
+   <div><label class="lb" for="ng">Dados disponíveis para a solução</label><input id="ng" class="in" value="{{ nf.data }}" onInput="{{ fn.data }}" placeholder="Ex.: planilha de doações de 2025 (anexo)"></div>
+   <sc-if value="{{ nfErr }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert"><strong>Preencha os campos obrigatórios pendentes:</strong> {{ nfErr }}. Os dados já informados foram mantidos.</div></sc-if>
+   <div class="row"><button type="submit" class="btn">Publicar</button><button type="button" class="btn s" onClick="{{ go.desafios }}">Cancelar</button></div>
+  </form>
+ </div>
+</sc-if>
+
+<!-- ================= EMPRESA: CANDIDATOS (UC 04) ================= -->
+<sc-if value="{{ s.candidatos }}" hint-placeholder-val="{{ false }}">
+ <div><button class="btn s sm" onClick="{{ go.desafios }}">← Meus desafios</button></div>
+ <div><p class="uc">UC 04 · RF10 · Empresa / ONG</p><h1 class="h" style="font-size:32px">Candidatos: {{ candCh.title }}</h1></div>
+ <sc-if value="{{ candBusy }}" hint-placeholder-val="{{ false }}"><div class="alert in2">{{ candBusy }}</div></sc-if>
+ <sc-if value="{{ candEmpty }}" hint-placeholder-val="{{ false }}"><div class="card"><p style="margin:0">Nenhuma candidatura recebida. O desafio segue aberto no Mural.</p></div></sc-if>
+ <sc-for list="{{ candList }}" as="k" hint-placeholder-count="2">
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+   <div class="row" style="justify-content:space-between"><div><h2 class="h" style="font-size:19px">{{ k.name }}</h2><p class="mut" style="margin:2px 0 0;font-size:14px">{{ k.course }}</p></div><span class="{{ k.chipCls }}">{{ k.statusTxt }}</span></div>
+   <p style="margin:0"><strong>Interesse:</strong> {{ k.just }}</p>
+   <p style="margin:0"><strong>Competências:</strong> {{ k.skills }}</p>
+   <sc-if value="{{ k.canAct }}" hint-placeholder-val="{{ false }}"><div class="row"><button class="btn" onClick="{{ k.select }}" disabled="{{ k.locked }}">Selecionar candidato</button><button class="btn d" onClick="{{ k.reject }}">Recusar</button></div></sc-if>
+  </div>
+ </sc-for>
+</sc-if>
+
+<!-- ================= PROFESSOR: MATCH (UC 05) ================= -->
+<sc-if value="{{ s.match }}" hint-placeholder-val="{{ false }}">
+ <div><p class="uc">UC 05 · RF4 · RN1 · Professor Orientador</p><h1 class="h" style="font-size:34px">Validação de match acadêmico</h1><p class="mut" style="margin:8px 0 0;max-width:660px">Analise se o escopo do desafio tem a densidade acadêmica exigida para um TCC antes de liberar o projeto.</p></div>
+ <sc-if value="{{ pm.none }}" hint-placeholder-val="{{ false }}"><div class="card"><p style="margin:0">Nenhuma solicitação de match pendente. Quando uma empresa/ONG selecionar um candidato, ela aparecerá aqui.</p></div></sc-if>
+ <sc-if value="{{ pm.has }}" hint-placeholder-val="{{ false }}">
+  <div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+   <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <p class="uc" style="margin:0">Desafio</p><h2 class="h" style="font-size:21px">{{ pm.ch.title }}</h2>
+    <p class="mut" style="margin:0;font-size:14px">{{ pm.ch.org }} · {{ pm.ch.course }}</p>
+    <p style="margin:0">{{ pm.ch.desc }}</p>
+    <ul class="pl"><sc-for list="{{ pm.ch.reqs }}" as="r"><li>{{ r }}</li></sc-for></ul>
+   </div>
+   <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <p class="uc" style="margin:0">Aluno candidato</p><h2 class="h" style="font-size:21px">{{ pm.cand.name }}</h2>
+    <p class="mut" style="margin:0;font-size:14px">{{ pm.cand.course }}</p>
+    <p style="margin:0"><strong>Interesse:</strong> {{ pm.cand.just }}</p>
+    <p style="margin:0"><strong>Competências:</strong> {{ pm.cand.skills }}</p>
+   </div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+   <div><label class="lb" for="rj">Justificativa (obrigatória para reprovar)</label><textarea id="rj" class="in" value="{{ rej }}" onInput="{{ onRej }}"></textarea></div>
+   <sc-if value="{{ rejErr }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">{{ rejErr }}</div></sc-if>
+   <div class="row"><button class="btn" onClick="{{ approveMatch }}">Aprovar match</button><button class="btn d" onClick="{{ reproveMatch }}">Reprovar match</button></div>
+  </div>
+ </sc-if>
+ <sc-if value="{{ pm.last }}" hint-placeholder-val="{{ false }}"><div class="alert ok">{{ pm.last }}</div></sc-if>
+</sc-if>
+
+<!-- ================= WORKSPACE A TRÊS (UC 06 / 07 / 08 / 09 / 10) ================= -->
+<sc-if value="{{ s.projeto }}" hint-placeholder-val="{{ false }}">
+ <sc-if value="{{ p.none }}" hint-placeholder-val="{{ false }}">
+  <div><p class="uc">RF5 · RF6 · RN5</p><h1 class="h" style="font-size:34px">Workspace a Três</h1></div>
+  <div class="card"><p style="margin:0;max-width:600px">{{ p.noneText }}</p></div>
+ </sc-if>
+ <sc-if value="{{ p.denied }}" hint-placeholder-val="{{ false }}">
+  <div><p class="uc">RN5 · acesso restrito</p><h1 class="h" style="font-size:34px">Acesso negado</h1></div>
+  <div class="alert er" role="alert">Você não está vinculado a este desafio. O workspace é restrito ao aluno, à empresa/ONG e ao orientador do projeto (RN5).</div>
+ </sc-if>
+ <sc-if value="{{ p.ok }}" hint-placeholder-val="{{ false }}">
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+   <div><p class="uc">Workspace a Três · RN5</p><h1 class="h" style="font-size:30px">{{ p.title }}</h1>
+    <p class="mut" style="margin:6px 0 0;font-size:14px">{{ p.org }} · Aluno: {{ p.student }} · Orientador: Prof.ª Helena Rocha</p></div>
+   <div class="row"><span class="{{ p.chipCls }}">{{ p.statusTxt }}</span>
+    <sc-if value="{{ p.canGiveUp }}" hint-placeholder-val="{{ false }}"><button class="btn d sm" onClick="{{ giveStart }}">Desistir / Reabrir desafio</button></sc-if></div>
+  </div>
+  <sc-if value="{{ giveUp }}" hint-placeholder-val="{{ false }}">
+   <div class="card" style="border-color:#B3261E;display:flex;flex-direction:column;gap:12px" role="dialog" aria-label="Confirmar desistência">
+    <p class="uc" style="margin:0;color:#8F1C15">UC 08 · RF11</p>
+    <h2 class="h" style="font-size:20px">Desistir deste desafio?</h2>
+    <p class="mut" style="margin:0;font-size:14px">O vínculo será encerrado, o workspace arquivado e o desafio volta ao Mural como “Disponível”.</p>
+    <div><label class="lb" for="gr">Motivo da desistência</label><textarea id="gr" class="in" value="{{ giveReason }}" onInput="{{ onGive }}"></textarea></div>
+    <sc-if value="{{ giveErr }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">{{ giveErr }}</div></sc-if>
+    <div class="row"><button class="btn d" onClick="{{ giveConfirm }}">Confirmar desistência</button><button class="btn s" onClick="{{ giveCancel }}">Cancelar e voltar ao projeto</button></div>
+   </div>
+  </sc-if>
+  <div role="tablist" aria-label="Seções do workspace" style="display:flex;gap:4px;border-bottom:1px solid #DDE2DB;margin-bottom:-4px">
+   <sc-for list="{{ ptabs }}" as="t"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for>
+  </div>
+
+  <!-- chat -->
+  <sc-if value="{{ pt.chat }}" hint-placeholder-val="{{ true }}">
+   <div class="card" style="display:flex;flex-direction:column;gap:14px">
+    <p class="uc" style="margin:0">UC 06 · RF5 · RNF2</p>
+    <div style="display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto" aria-live="polite">
+     <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="2">
+      <div style="padding:10px 14px;border-radius:12px;background:#F4F5F1">
+       <div class="row" style="gap:8px"><strong style="font-size:14px">{{ m.who }}</strong><span class="chip">{{ m.role }}</span><span class="mut" style="font-size:12px">{{ m.time }}</span></div>
+       <p style="margin:4px 0 0">{{ m.text }}</p>
+       <sc-if value="{{ m.file }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;font-size:13px;font-weight:600;color:#0E5A52">Anexo: {{ m.file }}</p></sc-if>
+      </div>
+     </sc-for>
+    </div>
+    <form style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #DDE2DB;padding-top:14px" onSubmit="{{ sendMsg }}">
+     <label class="lb" for="mm">Mensagem</label>
+     <textarea id="mm" class="in" style="min-height:64px" value="{{ msg }}" onInput="{{ onMsg }}"></textarea>
+     <div class="row"><div style="flex:1;min-width:220px"><label class="lb" for="mf">Anexar arquivo (simulado)</label><select id="mf" class="in" value="{{ file }}" onChange="{{ onFile }}"><sc-for list="{{ fileOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></div></div>
+     <sc-if value="{{ msgErr }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">{{ msgErr }}</div></sc-if>
+     <div><button type="submit" class="btn">Enviar</button></div>
+    </form>
+   </div>
+  </sc-if>
+
+  <!-- kanban -->
+  <sc-if value="{{ pt.kanban }}" hint-placeholder-val="{{ false }}">
+   <div class="row" style="justify-content:space-between"><p class="uc" style="margin:0">UC 07 · RF6 · RNF1</p>
+    <form class="row" style="gap:8px" onSubmit="{{ addCard }}"><label class="lb" for="nc2" style="margin:0">Novo cartão</label><input id="nc2" class="in" style="width:240px" value="{{ newCard }}" onInput="{{ onCard }}" placeholder="Ex.: Montar protótipo"><button type="submit" class="btn sm">Adicionar</button></form></div>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start">
+    <sc-for list="{{ cols }}" as="col" hint-placeholder-count="4">
+     <section style="background:#E9ECE6;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px" aria-label="{{ col.name }}">
+      <h2 class="h" style="font-size:15px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:{{ col.dot }}"></span>{{ col.name }} <span class="mut" style="font-weight:500">({{ col.n }})</span></h2>
+      <sc-for list="{{ col.cards }}" as="c">
+       <div style="background:#fff;border:1px solid #DDE2DB;border-radius:10px;padding:10px 12px">
+        <p style="margin:0 0 8px;font-size:14px;font-weight:500">{{ c.t }}</p>
+        <div class="row" style="gap:6px"><button class="btn s sm" aria-label="Mover para a coluna anterior" onClick="{{ c.left }}" disabled="{{ c.noLeft }}">←</button><button class="btn s sm" aria-label="Mover para a próxima coluna" onClick="{{ c.right }}" disabled="{{ c.noRight }}">→</button></div>
+       </div>
+      </sc-for>
+     </section>
+    </sc-for>
+   </div>
+   <div class="card"><h2 class="h" style="font-size:15px">Histórico de movimentações</h2>
+    <sc-for list="{{ plog }}" as="l"><p style="margin:6px 0 0;font-size:13px" class="mut">{{ l }}</p></sc-for></div>
+  </sc-if>
+
+  <!-- entrega -->
+  <sc-if value="{{ pt.entrega }}" hint-placeholder-val="{{ false }}">
+   <div class="card" style="display:flex;flex-direction:column;gap:14px;max-width:820px">
+    <p class="uc" style="margin:0">UC 09 · UC 10 · UC 11 · RF7 · RF12</p>
+    <sc-if value="{{ d.showNone }}" hint-placeholder-val="{{ false }}"><p style="margin:0">Nenhuma entrega final foi enviada até agora.</p></sc-if>
+    <sc-if value="{{ d.showFb }}" hint-placeholder-val="{{ false }}"><div class="alert wr" role="alert"><strong>Entrega devolvida para ajustes.</strong> Parecer da empresa/ONG: {{ d.fb }}</div></sc-if>
+    <sc-if value="{{ d.showForm }}" hint-placeholder-val="{{ false }}">
+     <form style="display:flex;flex-direction:column;gap:14px" onSubmit="{{ deliver }}">
+      <h2 class="h" style="font-size:20px">Enviar entrega final</h2>
+      <div><label class="lb" for="ds">Resumo da solução</label><textarea id="ds" class="in" value="{{ dv.summary }}" onInput="{{ fdv.summary }}"></textarea></div>
+      <div><label class="lb" for="dl">Arquivos / links dos entregáveis</label><input id="dl" class="in" value="{{ dv.links }}" onInput="{{ fdv.links }}" placeholder="Ex.: link do repositório, pasta compartilhada, relatório.pdf"></div>
+      <sc-if value="{{ dv.err }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">{{ dv.err }}</div></sc-if>
+      <div><button type="submit" class="btn">Enviar entrega final</button></div>
+     </form>
+    </sc-if>
+    <sc-if value="{{ d.showSummary }}" hint-placeholder-val="{{ false }}">
+     <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="row"><h2 class="h" style="font-size:20px">Entrega final</h2><span class="{{ d.chipCls }}">{{ d.statusTxt }}</span></div>
+      <p style="margin:0"><strong>Resumo:</strong> {{ d.summary }}</p>
+      <p style="margin:0"><strong>Entregáveis:</strong> {{ d.links }}</p>
+     </div>
+    </sc-if>
+    <sc-if value="{{ d.showReview }}" hint-placeholder-val="{{ false }}">
+     <div style="border-top:1px solid #DDE2DB;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+      <div><label class="lb" for="fb">Parecer (obrigatório para solicitar ajustes)</label><textarea id="fb" class="in" value="{{ fb }}" onInput="{{ onFb }}"></textarea></div>
+      <sc-if value="{{ fbErr }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">{{ fbErr }}</div></sc-if>
+      <div class="row"><button class="btn" onClick="{{ approveDelivery }}">Aprovar entrega</button><button class="btn d" onClick="{{ redoDelivery }}">Solicitar refazer</button></div>
+      <p class="mut" style="margin:0;font-size:13px">Ao aprovar, o certificado digital é emitido automaticamente (UC 11 · RN2).</p>
+     </div>
+    </sc-if>
+   </div>
+  </sc-if>
+ </sc-if>
+</sc-if>
+
+<!-- ================= TERCEIRO: VERIFICAR (UC 13) ================= -->
+<sc-if value="{{ s.verificar }}" hint-placeholder-val="{{ false }}">
+ <div style="max-width:620px;display:flex;flex-direction:column;gap:16px">
+  <div><p class="uc">UC 13 · RF13 · RNF3 · Recrutador / Terceiro · acesso público</p><h1 class="h" style="font-size:34px">Verificar certificado</h1><p class="mut" style="margin:8px 0 0">Informe o código impresso no certificado para confirmar sua autenticidade. Não é necessário criar conta.</p></div>
+  <form class="card" style="display:flex;flex-direction:column;gap:14px" onSubmit="{{ verify }}">
+   <div><label class="lb" for="vc">Código de verificação</label><input id="vc" class="in" value="{{ vcode }}" onInput="{{ onVcode }}" placeholder="ELO-2026-XXXX-XXXX" style="font-family:ui-monospace,Menlo,monospace"></div>
+   <label style="display:flex;align-items:center;gap:10px;border:1px solid #7A8983;border-radius:10px;padding:12px;min-height:20px"><input type="checkbox" checked="{{ vbot }}" onChange="{{ onBot }}" style="width:22px;height:22px"> Não sou um robô <span class="mut" style="margin-left:auto;font-size:12px">(CAPTCHA simulado)</span></label>
+   <div><button type="submit" class="btn">Verificar autenticidade</button></div>
+   <p class="mut" style="margin:0;font-size:13px">Para testar: use o código de exemplo <strong style="font-family:ui-monospace,Menlo,monospace">ELO-2026-A1B2-C3D4</strong> ou o de um certificado emitido nesta demo.</p>
+  </form>
+  <sc-if value="{{ vr.bot }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">A verificação anti-robô não foi concluída. Marque a caixa e tente novamente.</div></sc-if>
+  <sc-if value="{{ vr.bad }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">Não foi possível confirmar a autenticidade deste certificado. Código inválido ou registro não localizado.</div></sc-if>
+  <sc-if value="{{ vr.ok }}" hint-placeholder-val="{{ false }}">
+   <div class="card" style="border:2px solid #1F7A4D;display:flex;flex-direction:column;gap:6px">
+    <span class="chip ok" style="align-self:flex-start">Certificado autêntico</span>
+    <p class="h" style="font-size:24px;font-weight:700;margin-top:6px">{{ vr.c.name }}</p>
+    <p style="margin:0"><strong>Matrícula:</strong> {{ vr.c.matricula }}</p>
+    <p style="margin:0"><strong>Curso:</strong> {{ vr.c.curso }}</p>
+    <p class="mut" style="margin:6px 0 0;font-size:13px">Somente nome completo, matrícula e curso são exibidos publicamente.</p>
+   </div>
+  </sc-if>
+ </div>
+</sc-if>
+
+</main>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+ <div role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16231F;color:#fff;padding:12px 20px;border-radius:12px;max-width:calc(100% - 40px);box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:30;font-size:14px">{{ toast }}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.seed();
+  }
+  seed() {
+    return {
+      role: 'aluno', view: 'mural', ptab: 'chat', bell: false, toast: '',
+      q: '', course: '', type: '', selId: null,
+      form: { just: '', skills: '', err: '' },
+      nf: { title: '', desc: '', reqs: '', course: '', type: 'Sistema / Software', data: '' }, nfErr: '',
+      chs: [
+        { id: 'c1', mine: true, org: 'ONG Horta Viva', title: 'Painel de controle de doações', course: 'Tecnologia da Informação', type: 'Sistema / Software', status: 'Disponível',
+          desc: 'Registramos doações de alimentos em planilhas soltas e perdemos a visão do que entra, do que sai e do que está para vencer. Precisamos de uma solução simples para acompanhar o estoque e emitir relatórios mensais.',
+          reqs: ['Cadastro de doações e doadores', 'Alerta de validade dos itens', 'Relatório mensal em PDF'], data: 'Planilhas de doações de 2025 e 2026 (anonimizadas).' },
+        { id: 'c2', mine: true, org: 'ONG Horta Viva', title: 'Reorganização do fluxo de voluntários', course: 'Administração', type: 'Processo', status: 'Disponível',
+          desc: 'A entrada de novos voluntários é feita por mensagens e muitos desistem antes do primeiro turno. Queremos mapear e redesenhar o processo de captação, treinamento e escala.',
+          reqs: ['Mapeamento do processo atual', 'Proposta do processo futuro', 'Indicadores de acompanhamento'], data: 'Lista de voluntários (últimos 12 meses) e roteiro atual de acolhida.' },
+        { id: 'c3', mine: false, org: 'Casa Girassol', title: 'Identidade visual da campanha de inverno', course: 'Design', type: 'Identidade e comunicação', status: 'Disponível',
+          desc: 'Campanha anual de arrecadação de agasalhos sem identidade própria. Buscamos uma linha visual aplicável a cartazes, redes sociais e camisetas de voluntários.',
+          reqs: ['Marca da campanha', 'Kit de peças para redes sociais', 'Manual de uso resumido'], data: 'Peças de edições anteriores e fotos autorizadas.' },
+        { id: 'c4', mine: false, org: 'Cooperativa Maré Mansa', title: 'Dimensionamento de captação de água da chuva', course: 'Engenharia', type: 'Diagnóstico', status: 'Disponível',
+          desc: 'A cooperativa enfrenta períodos de estiagem e quer avaliar a viabilidade de captar água da chuva nos galpões de beneficiamento.',
+          reqs: ['Estudo de viabilidade técnica', 'Estimativa de custo', 'Recomendação de dimensionamento'], data: 'Plantas dos galpões e histórico de consumo de água.' },
+        { id: 'c5', mine: false, org: 'Instituto Caminhar', title: 'Aplicativo de agendamento de atendimentos', course: 'Tecnologia da Informação', type: 'Sistema / Software', status: 'Disponível',
+          desc: 'O instituto agenda atendimentos psicossociais por telefone. Precisamos reduzir faltas e organizar a agenda dos profissionais voluntários.',
+          reqs: ['Agenda por profissional', 'Lembretes ao assistido', 'Painel de ocupação'], data: 'Modelo da agenda atual (sem dados pessoais).' }
+      ],
+      cands: [
+        { id: 'k1', chId: 'c1', mine: false, name: 'Rafael Lima', course: 'Tecnologia da Informação', just: 'Já atuei em projetos de controle de estoque e quero aplicar no meu TCC.', skills: 'Python, SQL, modelagem de dados.', status: 'enviada' },
+        { id: 'k2', chId: 'c1', mine: false, name: 'Beatriz Nunes', course: 'Tecnologia da Informação', just: 'Trabalho com voluntariado e conheço a rotina de ONGs.', skills: 'JavaScript, UX, levantamento de requisitos.', status: 'enviada' }
+      ],
+      match: null, project: null, myCert: null, lastDecision: '',
+      certs: [{ code: 'ELO-2026-A1B2-C3D4', name: 'Carlos Eduardo Mendes', matricula: '2023014567', curso: 'Administração' }],
+      notes: [], msg: '', file: '', msgErr: '', newCard: '',
+      dv: { summary: '', links: '', err: '' }, fb: '', fbErr: '', rej: '', rejErr: '',
+      giveUp: false, giveReason: '', giveErr: '', share: false,
+      vcode: '', vbot: false, vres: null
+    };
+  }
+  renderVals() {
+    const s = this.state, role = s.role, view = s.view;
+    const ME = { name: 'Marina Costa', matricula: '2024001234', curso: 'Tecnologia da Informação' };
+    const COURSES = ['Administração', 'Design', 'Engenharia', 'Tecnologia da Informação'];
+    const TYPES = ['Diagnóstico', 'Identidade e comunicação', 'Processo', 'Sistema / Software'];
+    const chOf = (id) => s.chs.find((c) => c.id === id) || s.chs[0];
+    const proj = s.project;
+    const activeMine = !!(proj && proj.mine && proj.status === 'andamento');
+    const set = (o) => this.setState(o);
+    const patch = (o, to, text) => {
+      const n = to ? [{ to, text }, ...s.notes].slice(0, 12) : s.notes;
+      this.setState({ ...o, notes: n });
+    };
+    const say = (text) => { this.setState({ toast: text }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3800); };
+    const addNotes = (arr) => [...arr.map(([to, text]) => ({ to, text })), ...s.notes].slice(0, 12);
+    const go = (v) => () => set({ view: v, bell: false, giveUp: false });
+    const fld = (obj, key) => (e) => { const v = e.target.value; this.setState((st) => ({ [obj]: { ...st[obj], [key]: v } })); };
+    const now = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const homes = { aluno: 'mural', empresa: 'desafios', prof: 'match', terceiro: 'verificar' };
+    const names = { aluno: 'Aluno', empresa: 'Empresa / ONG', prof: 'Professor Orientador', terceiro: 'Recrutador / Terceiro' };
+    const roles = Object.keys(names).map((r) => ({ label: names[r], on: role === r, cls: 'pill' + (role === r ? ' on' : ''), pick: () => set({ role: r, view: homes[r], bell: false, giveUp: false, share: false, ptab: 'chat' }) }));
+
+    // navegação por perfil
+    const navDef = {
+      aluno: [['mural', 'Mural de desafios'], ['minhas', 'Minhas candidaturas'], ['projeto', 'Meu projeto'], ['cert', 'Certificado']],
+      empresa: [['desafios', 'Meus desafios'], ['projeto', 'Workspace']],
+      prof: [['match', 'Validação de match'], ['projeto', 'Workspace']],
+      terceiro: [['verificar', 'Verificar certificado']]
+    };
+    const grp = { detalhe: 'mural', candidatar: 'mural', novo: 'desafios', candidatos: 'desafios' };
+    const nav = navDef[role].map(([k, l]) => ({ label: l, cls: 'tab' + ((grp[view] || view) === k ? ' on' : ''), go: go(k) }));
+    const myNotes = s.notes.filter((n) => n.to === role);
+
+    // mural
+    const qn = s.q.trim().toLowerCase();
+    const mlist = s.chs.filter((c) => c.status === 'Disponível' && (!s.course || c.course === s.course) && (!s.type || c.type === s.type) && (!qn || (c.title + ' ' + c.desc + ' ' + c.org).toLowerCase().includes(qn)))
+      .map((c) => ({ ...c, short: c.desc.length > 120 ? c.desc.slice(0, 118) + '…' : c.desc, open: () => set({ selId: c.id, view: 'detalhe' }) }));
+    const det = chOf(s.selId);
+    const applied = s.cands.some((k) => k.mine && k.chId === det.id && !['desistiu', 'reprovada', 'recusada'].includes(k.status));
+    const STATUS = { enviada: ['Enviada', 'chip in2'], selecionada: ['Aguardando validação do orientador', 'chip wr'], aprovada: ['Match aprovado', 'chip ok'], reprovada: ['Match reprovado', 'chip er'], recusada: ['Recusada pela organização', 'chip er'], desistiu: ['Desistência', 'chip'], concluida: ['Concluído', 'chip ok'] };
+    const myApps = s.cands.filter((k) => k.mine).map((k) => ({ title: chOf(k.chId).title, org: chOf(k.chId).org, statusTxt: STATUS[k.status][0], chipCls: STATUS[k.status][1] }));
+
+    // empresa
+    const busy = (s.match && s.match.status === 'pendente') || (proj && proj.status === 'andamento');
+    const ownList = s.chs.filter((c) => c.mine).map((c) => {
+      const n = s.cands.filter((k) => k.chId === c.id && ['enviada', 'selecionada'].includes(k.status)).length;
+      return { ...c, candText: n + (n === 1 ? ' candidatura ativa' : ' candidaturas ativas'), chipCls: c.status === 'Disponível' ? 'chip ok' : c.status === 'Concluído' ? 'chip' : 'chip wr', open: () => set({ selId: c.id, view: 'candidatos' }) };
+    });
+    const candCh = chOf(s.selId);
+    const candList = s.cands.filter((k) => k.chId === s.selId).map((k) => ({
+      ...k, statusTxt: STATUS[k.status][0], chipCls: STATUS[k.status][1], canAct: k.status === 'enviada', locked: !!busy,
+      select: () => {
+        patch({ cands: s.cands.map((x) => x.id === k.id ? { ...x, status: 'selecionada' } : x), match: { candId: k.id, chId: k.chId, status: 'pendente' }, lastDecision: '' }, 'prof', 'Nova solicitação de match para validar: ' + k.name + ' × ' + candCh.title + '.');
+        if (k.mine) this.setState({ notes: addNotes([['prof', 'Nova solicitação de match para validar: ' + k.name + ' × ' + candCh.title + '.'], ['aluno', 'A ONG Horta Viva selecionou você para “' + candCh.title + '”. Aguardando validação do orientador.']]) });
+        say('Candidato selecionado. Solicitação enviada ao professor orientador.');
+      },
+      reject: () => {
+        this.setState({ cands: s.cands.map((x) => x.id === k.id ? { ...x, status: 'recusada' } : x), notes: k.mine ? addNotes([['aluno', 'Sua candidatura a “' + candCh.title + '” foi recusada. O desafio segue aberto.']]) : s.notes });
+        say('Candidatura recusada. O aluno foi notificado e o desafio segue aberto no Mural.');
+      }
+    }));
+    const nfMissing = [];
+    if (!s.nf.title.trim()) nfMissing.push('título');
+    if (!s.nf.desc.trim()) nfMissing.push('descrição do problema');
+    if (!s.nf.reqs.trim()) nfMissing.push('requisitos');
+    if (!s.nf.course) nfMissing.push('curso / área');
+
+    // professor
+    const pmCh = s.match ? chOf(s.match.chId) : null;
+    const pmCand = s.match ? s.cands.find((k) => k.id === s.match.candId) : null;
+    const pm = { has: !!(s.match && s.match.status === 'pendente'), none: !(s.match && s.match.status === 'pendente'), ch: pmCh, cand: pmCand, last: s.lastDecision };
+
+    // projeto
+    const COLS = ['Escopo', 'Desenvolvendo', 'Validação', 'Concluído'];
+    const DOTS = ['#7A8983', '#E0A526', '#2F6FB0', '#1F7A4D'];
+    const pdef = { aluno: 'Você ainda não tem um projeto ativo. O workspace é criado após o professor orientador aprovar o seu match.', empresa: 'O workspace é criado automaticamente quando o professor orientador aprova o match com o candidato selecionado.', prof: 'Nenhum workspace ativo. Ele é criado quando você aprova um match.' };
+    const p = { none: !proj && role !== 'aluno' || (!proj && role === 'aluno'), denied: !!(proj && role === 'aluno' && !proj.mine), ok: !!(proj && !(role === 'aluno' && !proj.mine)), noneText: pdef[role] };
+    if (proj) {
+      const ch = chOf(proj.chId);
+      Object.assign(p, { title: ch.title, org: ch.org, student: proj.student, canGiveUp: role === 'aluno' && proj.mine && proj.status === 'andamento',
+        statusTxt: proj.status === 'concluido' ? 'Concluído' : proj.delivery && proj.delivery.status === 'avaliacao' ? 'Entrega em validação' : 'Em andamento',
+        chipCls: proj.status === 'concluido' ? 'chip ok' : 'chip wr' });
+    }
+    const ptabs = [['chat', 'Mensagens e arquivos'], ['kanban', 'Quadro Kanban'], ['entrega', 'Entrega final']].map(([k, l]) => ({ label: l, on: s.ptab === k, cls: 'tab' + (s.ptab === k ? ' on' : ''), go: () => set({ ptab: k }) }));
+    const pt = { chat: s.ptab === 'chat', kanban: s.ptab === 'kanban', entrega: s.ptab === 'entrega' };
+    const cardsAll = proj ? proj.cards : [];
+    const moveCard = (id, dir) => {
+      const c = cardsAll.find((x) => x.id === id);
+      const to = c.col + dir;
+      this.setState({ project: { ...proj, cards: cardsAll.map((x) => x.id === id ? { ...x, col: to } : x), log: [now() + ' · ' + names[role] + ' moveu “' + c.t + '” para ' + COLS[to], ...proj.log].slice(0, 6) } });
+    };
+    const cols = COLS.map((name, i) => {
+      const cs = cardsAll.filter((c) => c.col === i).map((c) => ({ ...c, noLeft: c.col === 0, noRight: c.col === 3, left: () => moveCard(c.id, -1), right: () => moveCard(c.id, 1) }));
+      return { name, dot: DOTS[i], n: cs.length, cards: cs };
+    });
+    const FILES = [{ v: '', l: 'Nenhum arquivo' }, { v: 'briefing-doacoes.pdf', l: 'briefing-doacoes.pdf · 1,2 MB' }, { v: 'base-dados.exe', l: 'base-dados.exe · 340 KB' }, { v: 'gravacao-reuniao.mp4', l: 'gravacao-reuniao.mp4 · 84 MB' }];
+    const sender = { aluno: ME.name, empresa: 'ONG Horta Viva', prof: 'Prof.ª Helena Rocha' };
+    const others = Object.keys(sender).filter((r) => r !== role);
+    const dl = proj && proj.delivery;
+    const DST = { avaliacao: ['Aguardando avaliação', 'chip wr'], aprovada: ['Aprovada', 'chip ok'], devolvida: ['Devolvida para ajustes', 'chip er'] };
+    const showForm = !!(proj && role === 'aluno' && proj.mine && proj.status === 'andamento' && (!dl || dl.status === 'devolvida'));
+    const d = { showForm, showNone: !dl && !showForm, showSummary: !!dl && !showForm, showFb: !!(dl && dl.status === 'devolvida' && role === 'aluno'), showReview: !!(dl && role === 'empresa' && dl.status === 'avaliacao'),
+      fb: dl ? dl.fb : '', summary: dl ? dl.summary : '', links: dl ? dl.links : '', statusTxt: dl ? DST[dl.status][0] : '', chipCls: dl ? DST[dl.status][1] : '' };
+
+    // verificação
+    const vr = { bot: !!(s.vres && s.vres.t === 'bot'), bad: !!(s.vres && s.vres.t === 'bad'), ok: !!(s.vres && s.vres.t === 'ok'), c: s.vres && s.vres.c };
+
+    const screen = { mural: role === 'aluno' && view === 'mural', detalhe: role === 'aluno' && view === 'detalhe', candidatar: role === 'aluno' && view === 'candidatar', minhas: role === 'aluno' && view === 'minhas', cert: role === 'aluno' && view === 'cert',
+      desafios: role === 'empresa' && view === 'desafios', novo: role === 'empresa' && view === 'novo', candidatos: role === 'empresa' && view === 'candidatos', match: role === 'prof' && view === 'match',
+      projeto: view === 'projeto' && role !== 'terceiro', verificar: role === 'terceiro' };
+    const rcert = s.myCert;
+
+    return {
+      roles, nav, roleName: names[role], bell: s.bell, noteCount: myNotes.length, noNotes: myNotes.length === 0, myNotes, toast: s.toast,
+      toggleBell: () => set({ bell: !s.bell }),
+      reset: () => { clearTimeout(this._t); this.setState(this.seed()); },
+      s: screen, go: { mural: go('mural'), detalhe: go('detalhe'), desafios: go('desafios'), novo: go('novo') },
+      courses: COURSES, types: TYPES,
+      q: s.q, course: s.course, type: s.type,
+      onQ: (e) => set({ q: e.target.value }), onCourse: (e) => set({ course: e.target.value }), onType: (e) => set({ type: e.target.value }),
+      clearFilters: () => set({ q: '', course: '', type: '' }),
+      mural: { list: mlist, empty: mlist.length === 0, count: mlist.length + (mlist.length === 1 ? ' desafio disponível' : ' desafios disponíveis') },
+      det: { ...det, applied, blocked: s.blocked },
+      applyStart: () => { if (activeMine) set({ blocked: true }); else set({ view: 'candidatar', blocked: false, form: { just: '', skills: '', err: '' } }); },
+      form: s.form, fld: { just: fld('form', 'just'), skills: fld('form', 'skills') },
+      sendApply: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (!s.form.just.trim() || !s.form.skills.trim()) { set({ form: { ...s.form, err: 'Preencha a justificativa de interesse e o resumo de competências.' } }); return; }
+        const k = { id: 'me-' + det.id, chId: det.id, mine: true, name: ME.name, course: ME.curso, just: s.form.just, skills: s.form.skills, status: 'enviada' };
+        this.setState({ cands: [...s.cands.filter((x) => x.id !== k.id), k], view: 'minhas', notes: det.mine ? addNotes([['empresa', 'Nova candidatura de ' + ME.name + ' para “' + det.title + '”.']]) : s.notes });
+        say('Candidatura registrada. ' + (det.mine ? 'A organização foi notificada.' : det.org + ' será notificada.'));
+      },
+      myApps: { list: myApps, empty: myApps.length === 0 },
+      noCert: !rcert, hasCert: !!rcert, myCert: rcert || {}, share: s.share,
+      openShare: () => set({ share: true }), closeShare: () => set({ share: false }),
+      shareLI: () => { set({ share: false }); say('Redirecionando ao LinkedIn com título, emissor e link de verificação preenchidos (simulado).'); },
+      shareLink: () => { set({ share: false }); say('Link público de verificação copiado (simulado).'); },
+      download: () => say('Download do certificado em PDF iniciado (simulado).'),
+      ownList,
+      nf: s.nf, nfErr: s.nfErr ? nfMissing.join(', ') : '', fn: { title: fld('nf', 'title'), desc: fld('nf', 'desc'), reqs: fld('nf', 'reqs'), course: fld('nf', 'course'), type: fld('nf', 'type'), data: fld('nf', 'data') },
+      publish: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (nfMissing.length) { set({ nfErr: 'x' }); return; }
+        const c = { id: 'n' + (s.chs.length + 1), mine: true, org: 'ONG Horta Viva', title: s.nf.title.trim(), course: s.nf.course, type: s.nf.type, status: 'Disponível', desc: s.nf.desc.trim(), reqs: s.nf.reqs.split('\n').map((x) => x.trim()).filter(Boolean), data: s.nf.data.trim() || 'Nenhum dado anexado.' };
+        this.setState({ chs: [c, ...s.chs], view: 'desafios', nfErr: '', nf: { title: '', desc: '', reqs: '', course: '', type: 'Sistema / Software', data: '' } });
+        say('Desafio publicado no Mural com status “Disponível”.');
+      },
+      candCh, candList, candEmpty: candList.length === 0,
+      candBusy: busy ? 'Há um match em validação ou um projeto em andamento nesta demonstração; novas seleções ficam bloqueadas até a conclusão.' : '',
+      pm, rej: s.rej, rejErr: s.rejErr, onRej: (e) => set({ rej: e.target.value }),
+      approveMatch: () => {
+        const k = pmCand, ch = pmCh;
+        const first = [{ id: 1, t: 'Reunião de alinhamento do escopo', col: 0 }, { id: 2, t: 'Levantar dados disponíveis', col: 1 }];
+        this.setState({
+          match: { ...s.match, status: 'aprovado' }, cands: s.cands.map((x) => x.id === k.id ? { ...x, status: 'aprovada' } : x),
+          chs: s.chs.map((c) => c.id === ch.id ? { ...c, status: 'Em andamento' } : c),
+          project: { chId: ch.id, mine: k.mine, student: k.name, status: 'andamento', delivery: null, cards: first, nextId: 10,
+            msgs: [{ who: 'Plataforma Elo', role: 'Sistema', time: now(), text: 'Workspace criado após a aprovação do match. Acesso restrito aos três participantes (RN5).', file: '' }], log: [now() + ' · Workspace criado'] },
+          lastDecision: 'Match aprovado. O workspace a três foi criado e aluno e empresa foram notificados.', rej: '', rejErr: '',
+          notes: addNotes([['aluno', 'Match aprovado pelo orientador. Seu workspace já está disponível em “Meu projeto”.'], ['empresa', 'O orientador aprovou o match com ' + k.name + '. O workspace foi criado.']])
+        });
+        say('Match aprovado. Workspace a Três criado.');
+      },
+      reproveMatch: () => {
+        if (!s.rej.trim()) { set({ rejErr: 'Informe a justificativa para reprovar o match.' }); return; }
+        const k = pmCand;
+        this.setState({ match: { ...s.match, status: 'reprovado' }, cands: s.cands.map((x) => x.id === k.id ? { ...x, status: 'reprovada' } : x),
+          lastDecision: 'Match reprovado. O aluno foi liberado para buscar outro desafio.', rej: '', rejErr: '',
+          notes: addNotes([['aluno', 'O match foi reprovado pelo orientador: ' + s.rej.trim()], ['empresa', 'O match com ' + k.name + ' foi reprovado. O desafio segue aberto.']]) });
+        say('Match reprovado. Aluno e empresa/ONG notificados.');
+      },
+      p, ptabs, pt, cols, plog: proj ? proj.log : [],
+      msgs: proj ? proj.msgs : [], msg: s.msg, file: s.file, fileOpts: FILES, msgErr: s.msgErr,
+      onMsg: (e) => set({ msg: e.target.value }), onFile: (e) => set({ file: e.target.value, msgErr: '' }),
+      sendMsg: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (s.file.endsWith('.exe')) { set({ msgErr: 'Formato de arquivo inválido (.exe). Envie PDF, DOCX, XLSX, PNG ou ZIP.' }); return; }
+        if (s.file.endsWith('.mp4')) { set({ msgErr: 'O arquivo excede o tamanho máximo permitido de 25 MB.' }); return; }
+        if (!s.msg.trim() && !s.file) { set({ msgErr: 'Escreva uma mensagem ou anexe um arquivo.' }); return; }
+        const m = { who: sender[role], role: names[role], time: now(), text: s.msg.trim() || '(arquivo anexado)', file: s.file };
+        this.setState({ project: { ...proj, msgs: [...proj.msgs, m] }, msg: '', file: '', msgErr: '', notes: addNotes(others.map((r) => [r, 'Nova mensagem de ' + sender[role] + ' no workspace.'])) });
+      },
+      newCard: s.newCard, onCard: (e) => set({ newCard: e.target.value }),
+      addCard: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (!s.newCard.trim()) return;
+        this.setState({ project: { ...proj, nextId: proj.nextId + 1, cards: [...proj.cards, { id: proj.nextId, t: s.newCard.trim(), col: 0 }], log: [now() + ' · ' + names[role] + ' criou “' + s.newCard.trim() + '”', ...proj.log].slice(0, 6) }, newCard: '' });
+      },
+      giveUp: s.giveUp, giveReason: s.giveReason, giveErr: s.giveErr,
+      giveStart: () => set({ giveUp: true, giveErr: '' }), giveCancel: () => set({ giveUp: false, giveReason: '' }),
+      onGive: (e) => set({ giveReason: e.target.value }),
+      giveConfirm: () => {
+        if (!s.giveReason.trim()) { set({ giveErr: 'Informe o motivo para confirmar a desistência.' }); return; }
+        const ch = chOf(proj.chId);
+        this.setState({ project: null, giveUp: false, giveReason: '', view: 'mural',
+          chs: s.chs.map((c) => c.id === ch.id ? { ...c, status: 'Disponível' } : c), cands: s.cands.map((k) => k.mine && k.chId === ch.id ? { ...k, status: 'desistiu' } : k),
+          notes: addNotes([['empresa', ME.name + ' desistiu de “' + ch.title + '”. O desafio voltou ao Mural.'], ['prof', ME.name + ' desistiu de “' + ch.title + '”. Workspace arquivado.']]) });
+        say('Desistência registrada. O desafio voltou ao Mural como “Disponível”.');
+      },
+      d, dv: s.dv, fdv: { summary: fld('dv', 'summary'), links: fld('dv', 'links') },
+      deliver: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (!s.dv.summary.trim() || !s.dv.links.trim()) { set({ dv: { ...s.dv, err: 'Informe o resumo da solução e ao menos um arquivo ou link.' } }); return; }
+        const has = proj.cards.some((c) => c.id === 'final');
+        const cards = has ? proj.cards.map((c) => c.id === 'final' ? { ...c, col: 2 } : c) : [...proj.cards, { id: 'final', t: 'Entrega final', col: 2 }];
+        this.setState({ project: { ...proj, cards, delivery: { summary: s.dv.summary.trim(), links: s.dv.links.trim(), status: 'avaliacao', fb: '' }, log: [now() + ' · Entrega final enviada; desafio em Validação', ...proj.log].slice(0, 6) }, dv: { summary: '', links: '', err: '' }, notes: addNotes([['empresa', 'A entrega final de “' + chOf(proj.chId).title + '” aguarda sua avaliação.']]) });
+        say('Entrega registrada. Desafio movido para “Validação”.');
+      },
+      fb: s.fb, fbErr: s.fbErr, onFb: (e) => set({ fb: e.target.value }),
+      approveDelivery: () => {
+        const ch = chOf(proj.chId);
+        const rnd = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
+        const cert = { code: 'ELO-2026-' + rnd() + '-' + rnd(), name: proj.student, matricula: ME.matricula, curso: ME.curso, title: ch.title, org: ch.org, date: '09/12/2026' };
+        this.setState({ project: { ...proj, status: 'concluido', delivery: { ...dl, status: 'aprovada' }, cards: proj.cards.map((c) => c.id === 'final' ? { ...c, col: 3 } : c), log: [now() + ' · Entrega aprovada; desafio concluído', ...proj.log].slice(0, 6) },
+          chs: s.chs.map((c) => c.id === ch.id ? { ...c, status: 'Concluído' } : c), cands: s.cands.map((k) => k.mine && k.chId === ch.id ? { ...k, status: 'concluida' } : k),
+          myCert: proj.mine ? cert : s.myCert, certs: [...s.certs, cert], fb: '', fbErr: '',
+          notes: addNotes([['aluno', 'Sua entrega foi aprovada! Certificado digital emitido: ' + cert.code], ['prof', 'A entrega de “' + ch.title + '” foi aprovada pela empresa/ONG.']]) });
+        say('Entrega aprovada. Certificado digital emitido automaticamente (UC 11).');
+      },
+      redoDelivery: () => {
+        if (!s.fb.trim()) { set({ fbErr: 'Registre o parecer com os pontos de ajuste para solicitar refazer.' }); return; }
+        this.setState({ project: { ...proj, delivery: { ...dl, status: 'devolvida', fb: s.fb.trim() }, cards: proj.cards.map((c) => c.id === 'final' ? { ...c, col: 1 } : c), log: [now() + ' · Entrega devolvida; desafio voltou a Desenvolvendo', ...proj.log].slice(0, 6) },
+          fb: '', fbErr: '', notes: addNotes([['aluno', 'Sua entrega foi devolvida para ajustes. Veja o parecer na aba “Entrega final”.']]) });
+        say('Entrega devolvida. Nenhum certificado é emitido antes da aprovação (RN2).');
+      },
+      vcode: s.vcode, vbot: s.vbot, vr,
+      onVcode: (e) => set({ vcode: e.target.value }), onBot: (e) => set({ vbot: e.target.checked }),
+      verify: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (!s.vbot) { set({ vres: { t: 'bot' } }); return; }
+        const c = s.certs.find((x) => x.code === s.vcode.trim().toUpperCase());
+        set({ vres: c ? { t: 'ok', c } : { t: 'bad' } });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
