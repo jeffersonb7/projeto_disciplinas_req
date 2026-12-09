@@ -32,6 +32,7 @@ textarea.in{min-height:96px;resize:vertical}
 .uc{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0E5A52;margin:0 0 6px}
 .h{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.15}
 .mut{color:#5A6762}
+.lk{background:none;border:none;padding:0 4px;min-height:44px;color:#0E5A52;font:600 14px 'Hanken Grotesk',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .alert{border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45}
 .alert.er{background:#FBE0DD;color:#6F130E}.alert.wr{background:#FCEFD0;color:#5E3C00}.alert.ok{background:#DDF1E6;color:#0F4A2D}.alert.in2{background:#DCE9F7;color:#123A66}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -47,12 +48,11 @@ ul.pl{margin:6px 0 0;padding-left:20px;line-height:1.55}
    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="12" cy="17" r="9" stroke="#0E5A52" stroke-width="4"/><circle cx="22" cy="17" r="9" stroke="#E0A526" stroke-width="4"/></svg>
    <span class="h" style="font-size:26px;font-weight:700;color:#0E5A52">Elo</span>
   </div>
-  <div role="group" aria-label="Perfil em demonstração" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-   <span class="mut" style="font-size:13px">Ver como:</span>
-   <sc-for list="{{roles}}" as="r" hint-placeholder-count="4"><button class="{{ r.cls }}" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for>
-  </div>
+  <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ true }}">
+   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip ok">{{ roleName }}</span><strong style="font-size:14px">{{ userName }}</strong></div>
+  </sc-if>
   <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
-   <button class="btn s sm" onClick="{{ toggleBell }}" aria-expanded="{{ bell }}">Notificações · {{ noteCount }}</button>
+   <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ true }}"><button class="btn s sm" onClick="{{ toggleBell }}" aria-expanded="{{ bell }}">Notificações · {{ noteCount }}</button><button class="btn s sm" onClick="{{ logout }}">Sair</button></sc-if>
    <button class="btn s sm" onClick="{{ reset }}">Reiniciar demo</button>
   </div>
   <sc-if value="{{ bell }}" hint-placeholder-val="{{ false }}">
@@ -69,6 +69,63 @@ ul.pl{margin:6px 0 0;padding-left:20px;line-height:1.55}
 </header>
 
 <main style="max-width:1120px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:20px">
+
+<!-- ================= AUTENTICAÇÃO: LOGIN ================= -->
+<sc-if value="{{ s.login }}" hint-placeholder-val="{{ true }}">
+ <div><p class="uc">RN3 · acesso por perfil</p><h1 class="h" style="font-size:34px">Entrar na Plataforma Elo</h1><p class="mut" style="margin:8px 0 0;max-width:620px">Entre com a sua conta de aluno, empresa/ONG ou professor orientador. Quem só precisa conferir um certificado não precisa de conta.</p></div>
+ <div class="row" style="align-items:flex-start;gap:16px">
+  <form class="card" style="flex:1 1 380px;max-width:520px;min-width:0;display:flex;flex-direction:column;gap:16px" onSubmit="{{ login }}">
+   <div><label class="lb" for="le">E-mail</label><input id="le" class="in" type="email" autocomplete="username" value="{{ lf.email }}" onInput="{{ flf.email }}"></div>
+   <div><label class="lb" for="lp">Senha</label><input id="lp" class="in" type="password" autocomplete="current-password" value="{{ lf.senha }}" onInput="{{ flf.senha }}"></div>
+   <sc-if value="{{ lf.err }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">{{ lf.err }}</div></sc-if>
+   <button type="submit" class="btn">Entrar</button>
+   <div class="row" style="gap:4px;justify-content:space-between"><button type="button" class="lk" onClick="{{ go.recuperar }}">Esqueci minha senha</button><button type="button" class="lk" onClick="{{ go.cadastro }}">Criar conta</button></div>
+  </form>
+  <div class="card" style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px">
+   <p class="uc" style="margin:0">Contas de demonstração</p>
+   <p class="mut" style="margin:0;font-size:14px">Senha de todas: <strong style="font-family:ui-monospace,Menlo,monospace">elo12345</strong></p>
+   <sc-for list="{{ demoUsers }}" as="u" hint-placeholder-count="3">
+    <div class="row" style="justify-content:space-between;border-top:1px solid #DDE2DB;padding-top:12px"><div><strong style="font-size:14px">{{ u.label }}</strong><br><span class="mut" style="font-size:13px">{{ u.email }}</span></div><button type="button" class="btn s sm" onClick="{{ u.use }}">Usar conta</button></div>
+   </sc-for>
+   <div style="border-top:1px solid #DDE2DB;padding-top:12px"><button type="button" class="btn s sm" onClick="{{ go.verificar }}">Verificar certificado sem login</button></div>
+  </div>
+ </div>
+</sc-if>
+
+<!-- ================= AUTENTICAÇÃO: CADASTRO ================= -->
+<sc-if value="{{ s.cadastro }}" hint-placeholder-val="{{ false }}">
+ <div style="max-width:760px;display:flex;flex-direction:column;gap:16px">
+  <div><p class="uc">RN3 · cadastro de usuário</p><h1 class="h" style="font-size:34px">Criar conta</h1><p class="mut" style="margin:8px 0 0">Escolha o seu perfil. Ele define o que você pode fazer na plataforma e não pode ser trocado depois.</p></div>
+  <form class="card" style="display:flex;flex-direction:column;gap:18px" onSubmit="{{ register }}">
+   <div role="group" aria-label="Perfil"><span class="lb">Perfil *</span><div class="row" style="gap:8px"><sc-for list="{{ rfRoles }}" as="r"><button type="button" class="{{ r.cls }}" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div></div>
+   <div class="g2">
+    <div><label class="lb" for="rn">{{ rl.name }} *</label><input id="rn" class="in" autocomplete="name" value="{{ rf.name }}" onInput="{{ frf.name }}"></div>
+    <div><label class="lb" for="ri">{{ rl.id }} *</label><input id="ri" class="in" value="{{ rf.id }}" onInput="{{ frf.id }}" placeholder="{{ rl.ph }}"></div>
+    <sc-if value="{{ rfSel }}" hint-placeholder-val="{{ true }}"><div><label class="lb" for="rx">{{ rl.extra }} *</label><select id="rx" class="in" value="{{ rf.extra }}" onChange="{{ frf.extra }}"><option value="">Selecione</option><sc-for list="{{courses}}" as="o"><option value="{{ o }}">{{ o }}</option></sc-for></select></div></sc-if>
+    <sc-if value="{{ rfTxt }}" hint-placeholder-val="{{ false }}"><div><label class="lb" for="rt">{{ rl.extra }} *</label><input id="rt" class="in" value="{{ rf.extra }}" onInput="{{ frf.extra }}"></div></sc-if>
+    <div><label class="lb" for="rm">E-mail *</label><input id="rm" class="in" type="email" autocomplete="email" value="{{ rf.email }}" onInput="{{ frf.email }}"></div>
+    <div><label class="lb" for="rs">Senha * (mínimo 8 caracteres)</label><input id="rs" class="in" type="password" autocomplete="new-password" value="{{ rf.senha }}" onInput="{{ frf.senha }}"></div>
+    <div><label class="lb" for="rs2">Confirmar senha *</label><input id="rs2" class="in" type="password" autocomplete="new-password" value="{{ rf.senha2 }}" onInput="{{ frf.senha2 }}"></div>
+   </div>
+   <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px"><input type="checkbox" checked="{{ rf.lgpd }}" onChange="{{ onLgpd }}" style="width:22px;height:22px;flex:none;margin-top:1px"><span>Li e concordo com o tratamento dos meus dados pessoais, conforme a LGPD, apenas para as finalidades da plataforma. *</span></label>
+   <sc-if value="{{ rf.err }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">{{ rf.err }}</div></sc-if>
+   <div class="row"><button type="submit" class="btn">Criar conta</button><button type="button" class="lk" onClick="{{ go.login }}">Já tenho conta</button></div>
+  </form>
+ </div>
+</sc-if>
+
+<!-- ================= AUTENTICAÇÃO: RECUPERAR SENHA ================= -->
+<sc-if value="{{ s.recuperar }}" hint-placeholder-val="{{ false }}">
+ <div style="max-width:520px;display:flex;flex-direction:column;gap:16px">
+  <div><p class="uc">Acesso</p><h1 class="h" style="font-size:34px">Recuperar senha</h1><p class="mut" style="margin:8px 0 0">Informe o e-mail da sua conta e enviaremos as instruções para criar uma nova senha.</p></div>
+  <form class="card" style="display:flex;flex-direction:column;gap:16px" onSubmit="{{ recover }}">
+   <div><label class="lb" for="re">E-mail</label><input id="re" class="in" type="email" value="{{ rec.email }}" onInput="{{ frec.email }}"></div>
+   <sc-if value="{{ rec.err }}" hint-placeholder-val="{{ false }}"><div class="alert er" role="alert">{{ rec.err }}</div></sc-if>
+   <sc-if value="{{ rec.done }}" hint-placeholder-val="{{ false }}"><div class="alert ok" role="status">Se houver uma conta com esse e-mail, enviamos as instruções de recuperação. Verifique também a caixa de spam.</div></sc-if>
+   <div class="row"><button type="submit" class="btn">Enviar instruções</button><button type="button" class="lk" onClick="{{ go.login }}">Voltar para entrar</button></div>
+  </form>
+ </div>
+</sc-if>
 
 <!-- ================= ALUNO: MURAL (UC 02) ================= -->
 <sc-if value="{{ s.mural }}" hint-placeholder-val="{{ true }}">
@@ -269,7 +326,7 @@ ul.pl{margin:6px 0 0;padding-left:20px;line-height:1.55}
  <sc-if value="{{ p.ok }}" hint-placeholder-val="{{ false }}">
   <div class="row" style="justify-content:space-between;align-items:flex-start">
    <div><p class="uc">Workspace a Três · RN5</p><h1 class="h" style="font-size:30px">{{ p.title }}</h1>
-    <p class="mut" style="margin:6px 0 0;font-size:14px">{{ p.org }} · Aluno: {{ p.student }} · Orientador: Prof.ª Helena Rocha</p></div>
+    <p class="mut" style="margin:6px 0 0;font-size:14px">{{ p.org }} · Aluno: {{ p.student }} · Orientador: {{ p.prof }}</p></div>
    <div class="row"><span class="{{ p.chipCls }}">{{ p.statusTxt }}</span>
     <sc-if value="{{ p.canGiveUp }}" hint-placeholder-val="{{ false }}"><button class="btn d sm" onClick="{{ giveStart }}">Desistir / Reabrir desafio</button></sc-if></div>
   </div>
@@ -405,30 +462,36 @@ class Component extends DCLogic {
   }
   seed() {
     return {
-      role: 'aluno', view: 'mural', ptab: 'chat', bell: false, toast: '',
+      auth: null, view: 'login', users: [
+        { email: 'marina.costa@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Marina Costa', id: '2024001234', extra: 'Tecnologia da Informação' },
+        { email: 'contato@hortaviva.org', senha: 'elo12345', role: 'empresa', name: 'ONG Horta Viva', id: '12.345.678/0001-90', extra: 'Ana Ribeiro' },
+        { email: 'helena.rocha@ufrn.br', senha: 'elo12345', role: 'prof', name: 'Prof.ª Helena Rocha', id: '1234567', extra: 'Tecnologia da Informação' }
+      ],
+      lf: { email: '', senha: '', err: '' }, rf: { role: 'aluno', name: '', id: '', extra: '', email: '', senha: '', senha2: '', lgpd: false, err: '' }, rec: { email: '', done: false, err: '' },
+      ptab: 'chat', bell: false, toast: '',
       q: '', course: '', type: '', selId: null,
       form: { just: '', skills: '', err: '' },
       nf: { title: '', desc: '', reqs: '', course: '', type: 'Sistema / Software', data: '' }, nfErr: '',
       chs: [
-        { id: 'c1', mine: true, org: 'ONG Horta Viva', title: 'Painel de controle de doações', course: 'Tecnologia da Informação', type: 'Sistema / Software', status: 'Disponível',
+        { id: 'c1', owner: 'contato@hortaviva.org', org: 'ONG Horta Viva', title: 'Painel de controle de doações', course: 'Tecnologia da Informação', type: 'Sistema / Software', status: 'Disponível',
           desc: 'Registramos doações de alimentos em planilhas soltas e perdemos a visão do que entra, do que sai e do que está para vencer. Precisamos de uma solução simples para acompanhar o estoque e emitir relatórios mensais.',
           reqs: ['Cadastro de doações e doadores', 'Alerta de validade dos itens', 'Relatório mensal em PDF'], data: 'Planilhas de doações de 2025 e 2026 (anonimizadas).' },
-        { id: 'c2', mine: true, org: 'ONG Horta Viva', title: 'Reorganização do fluxo de voluntários', course: 'Administração', type: 'Processo', status: 'Disponível',
+        { id: 'c2', owner: 'contato@hortaviva.org', org: 'ONG Horta Viva', title: 'Reorganização do fluxo de voluntários', course: 'Administração', type: 'Processo', status: 'Disponível',
           desc: 'A entrada de novos voluntários é feita por mensagens e muitos desistem antes do primeiro turno. Queremos mapear e redesenhar o processo de captação, treinamento e escala.',
           reqs: ['Mapeamento do processo atual', 'Proposta do processo futuro', 'Indicadores de acompanhamento'], data: 'Lista de voluntários (últimos 12 meses) e roteiro atual de acolhida.' },
-        { id: 'c3', mine: false, org: 'Casa Girassol', title: 'Identidade visual da campanha de inverno', course: 'Design', type: 'Identidade e comunicação', status: 'Disponível',
+        { id: 'c3', owner: null, org: 'Casa Girassol', title: 'Identidade visual da campanha de inverno', course: 'Design', type: 'Identidade e comunicação', status: 'Disponível',
           desc: 'Campanha anual de arrecadação de agasalhos sem identidade própria. Buscamos uma linha visual aplicável a cartazes, redes sociais e camisetas de voluntários.',
           reqs: ['Marca da campanha', 'Kit de peças para redes sociais', 'Manual de uso resumido'], data: 'Peças de edições anteriores e fotos autorizadas.' },
-        { id: 'c4', mine: false, org: 'Cooperativa Maré Mansa', title: 'Dimensionamento de captação de água da chuva', course: 'Engenharia', type: 'Diagnóstico', status: 'Disponível',
+        { id: 'c4', owner: null, org: 'Cooperativa Maré Mansa', title: 'Dimensionamento de captação de água da chuva', course: 'Engenharia', type: 'Diagnóstico', status: 'Disponível',
           desc: 'A cooperativa enfrenta períodos de estiagem e quer avaliar a viabilidade de captar água da chuva nos galpões de beneficiamento.',
           reqs: ['Estudo de viabilidade técnica', 'Estimativa de custo', 'Recomendação de dimensionamento'], data: 'Plantas dos galpões e histórico de consumo de água.' },
-        { id: 'c5', mine: false, org: 'Instituto Caminhar', title: 'Aplicativo de agendamento de atendimentos', course: 'Tecnologia da Informação', type: 'Sistema / Software', status: 'Disponível',
+        { id: 'c5', owner: null, org: 'Instituto Caminhar', title: 'Aplicativo de agendamento de atendimentos', course: 'Tecnologia da Informação', type: 'Sistema / Software', status: 'Disponível',
           desc: 'O instituto agenda atendimentos psicossociais por telefone. Precisamos reduzir faltas e organizar a agenda dos profissionais voluntários.',
           reqs: ['Agenda por profissional', 'Lembretes ao assistido', 'Painel de ocupação'], data: 'Modelo da agenda atual (sem dados pessoais).' }
       ],
       cands: [
-        { id: 'k1', chId: 'c1', mine: false, name: 'Rafael Lima', course: 'Tecnologia da Informação', just: 'Já atuei em projetos de controle de estoque e quero aplicar no meu TCC.', skills: 'Python, SQL, modelagem de dados.', status: 'enviada' },
-        { id: 'k2', chId: 'c1', mine: false, name: 'Beatriz Nunes', course: 'Tecnologia da Informação', just: 'Trabalho com voluntariado e conheço a rotina de ONGs.', skills: 'JavaScript, UX, levantamento de requisitos.', status: 'enviada' }
+        { id: 'k1', chId: 'c1', email: 'rafael.lima@aluno.ufrn.br', matricula: '2024005512', name: 'Rafael Lima', course: 'Tecnologia da Informação', just: 'Já atuei em projetos de controle de estoque e quero aplicar no meu TCC.', skills: 'Python, SQL, modelagem de dados.', status: 'enviada' },
+        { id: 'k2', chId: 'c1', email: 'beatriz.nunes@aluno.ufrn.br', matricula: '2024007781', name: 'Beatriz Nunes', course: 'Tecnologia da Informação', just: 'Trabalho com voluntariado e conheço a rotina de ONGs.', skills: 'JavaScript, UX, levantamento de requisitos.', status: 'enviada' }
       ],
       match: null, project: null, myCert: null, lastDecision: '',
       certs: [{ code: 'ELO-2026-A1B2-C3D4', name: 'Carlos Eduardo Mendes', matricula: '2023014567', curso: 'Administração' }],
@@ -439,9 +502,13 @@ class Component extends DCLogic {
     };
   }
   renderVals() {
-    const s = this.state, role = s.role, view = s.view;
-    const ME = { name: 'Marina Costa', matricula: '2024001234', curso: 'Tecnologia da Informação' };
+    const s0 = this.state, auth = s0.auth, view = s0.view;
+    const role = auth ? auth.role : 'guest', email = auth ? auth.email : '', uname = auth ? auth.name : '';
+    const s = { ...s0, chs: s0.chs.map((c) => ({ ...c, mine: c.owner === email })), cands: s0.cands.map((k) => ({ ...k, mine: k.email === email })),
+      project: s0.project ? { ...s0.project, mine: s0.project.email === email } : null };
+    const ME = role === 'aluno' ? { name: auth.name, matricula: auth.id, curso: auth.extra } : { name: '', matricula: '', curso: '' };
     const COURSES = ['Administração', 'Design', 'Engenharia', 'Tecnologia da Informação'];
+    const RL = { aluno: { name: 'Nome completo', id: 'Matrícula', extra: 'Curso', ph: 'Somente números' }, empresa: { name: 'Nome da organização', id: 'CNPJ', extra: 'Responsável pelo cadastro', ph: '00.000.000/0000-00' }, prof: { name: 'Nome completo', id: 'SIAPE', extra: 'Curso / área de atuação', ph: 'Número do SIAPE' } };
     const TYPES = ['Diagnóstico', 'Identidade e comunicação', 'Processo', 'Sistema / Software'];
     const chOf = (id) => s.chs.find((c) => c.id === id) || s.chs[0];
     const proj = s.project;
@@ -456,18 +523,17 @@ class Component extends DCLogic {
     const go = (v) => () => set({ view: v, bell: false, giveUp: false });
     const fld = (obj, key) => (e) => { const v = e.target.value; this.setState((st) => ({ [obj]: { ...st[obj], [key]: v } })); };
     const now = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-    const homes = { aluno: 'mural', empresa: 'desafios', prof: 'match', terceiro: 'verificar' };
-    const names = { aluno: 'Aluno', empresa: 'Empresa / ONG', prof: 'Professor Orientador', terceiro: 'Recrutador / Terceiro' };
-    const roles = Object.keys(names).map((r) => ({ label: names[r], on: role === r, cls: 'pill' + (role === r ? ' on' : ''), pick: () => set({ role: r, view: homes[r], bell: false, giveUp: false, share: false, ptab: 'chat' }) }));
+    const homes = { aluno: 'mural', empresa: 'desafios', prof: 'match' };
+    const names = { aluno: 'Aluno', empresa: 'Empresa / ONG', prof: 'Professor Orientador', guest: 'Visitante' };
 
     // navegação por perfil
     const navDef = {
       aluno: [['mural', 'Mural de desafios'], ['minhas', 'Minhas candidaturas'], ['projeto', 'Meu projeto'], ['cert', 'Certificado']],
       empresa: [['desafios', 'Meus desafios'], ['projeto', 'Workspace']],
       prof: [['match', 'Validação de match'], ['projeto', 'Workspace']],
-      terceiro: [['verificar', 'Verificar certificado']]
+      guest: [['login', 'Entrar'], ['cadastro', 'Criar conta'], ['verificar', 'Verificar certificado']]
     };
-    const grp = { detalhe: 'mural', candidatar: 'mural', novo: 'desafios', candidatos: 'desafios' };
+    const grp = { detalhe: 'mural', candidatar: 'mural', novo: 'desafios', candidatos: 'desafios', recuperar: 'login' };
     const nav = navDef[role].map(([k, l]) => ({ label: l, cls: 'tab' + ((grp[view] || view) === k ? ' on' : ''), go: go(k) }));
     const myNotes = s.notes.filter((n) => n.to === role);
 
@@ -491,11 +557,11 @@ class Component extends DCLogic {
       ...k, statusTxt: STATUS[k.status][0], chipCls: STATUS[k.status][1], canAct: k.status === 'enviada', locked: !!busy,
       select: () => {
         patch({ cands: s.cands.map((x) => x.id === k.id ? { ...x, status: 'selecionada' } : x), match: { candId: k.id, chId: k.chId, status: 'pendente' }, lastDecision: '' }, 'prof', 'Nova solicitação de match para validar: ' + k.name + ' × ' + candCh.title + '.');
-        if (k.mine) this.setState({ notes: addNotes([['prof', 'Nova solicitação de match para validar: ' + k.name + ' × ' + candCh.title + '.'], ['aluno', 'A ONG Horta Viva selecionou você para “' + candCh.title + '”. Aguardando validação do orientador.']]) });
+        if (k.id.startsWith('me-')) this.setState({ notes: addNotes([['prof', 'Nova solicitação de match para validar: ' + k.name + ' × ' + candCh.title + '.'], ['aluno', candCh.org + ' selecionou você para “' + candCh.title + '”. Aguardando validação do orientador.']]) });
         say('Candidato selecionado. Solicitação enviada ao professor orientador.');
       },
       reject: () => {
-        this.setState({ cands: s.cands.map((x) => x.id === k.id ? { ...x, status: 'recusada' } : x), notes: k.mine ? addNotes([['aluno', 'Sua candidatura a “' + candCh.title + '” foi recusada. O desafio segue aberto.']]) : s.notes });
+        this.setState({ cands: s.cands.map((x) => x.id === k.id ? { ...x, status: 'recusada' } : x), notes: k.id.startsWith('me-') ? addNotes([['aluno', 'Sua candidatura a “' + candCh.title + '” foi recusada. O desafio segue aberto.']]) : s.notes });
         say('Candidatura recusada. O aluno foi notificado e o desafio segue aberto no Mural.');
       }
     }));
@@ -517,7 +583,7 @@ class Component extends DCLogic {
     const p = { none: !proj && role !== 'aluno' || (!proj && role === 'aluno'), denied: !!(proj && role === 'aluno' && !proj.mine), ok: !!(proj && !(role === 'aluno' && !proj.mine)), noneText: pdef[role] };
     if (proj) {
       const ch = chOf(proj.chId);
-      Object.assign(p, { title: ch.title, org: ch.org, student: proj.student, canGiveUp: role === 'aluno' && proj.mine && proj.status === 'andamento',
+      Object.assign(p, { prof: proj.profName, title: ch.title, org: ch.org, student: proj.student, canGiveUp: role === 'aluno' && proj.mine && proj.status === 'andamento',
         statusTxt: proj.status === 'concluido' ? 'Concluído' : proj.delivery && proj.delivery.status === 'avaliacao' ? 'Entrega em validação' : 'Em andamento',
         chipCls: proj.status === 'concluido' ? 'chip ok' : 'chip wr' });
     }
@@ -534,7 +600,7 @@ class Component extends DCLogic {
       return { name, dot: DOTS[i], n: cs.length, cards: cs };
     });
     const FILES = [{ v: '', l: 'Nenhum arquivo' }, { v: 'briefing-doacoes.pdf', l: 'briefing-doacoes.pdf · 1,2 MB' }, { v: 'base-dados.exe', l: 'base-dados.exe · 340 KB' }, { v: 'gravacao-reuniao.mp4', l: 'gravacao-reuniao.mp4 · 84 MB' }];
-    const sender = { aluno: ME.name, empresa: 'ONG Horta Viva', prof: 'Prof.ª Helena Rocha' };
+    const sender = { aluno: uname, empresa: uname, prof: uname };
     const others = Object.keys(sender).filter((r) => r !== role);
     const dl = proj && proj.delivery;
     const DST = { avaliacao: ['Aguardando avaliação', 'chip wr'], aprovada: ['Aprovada', 'chip ok'], devolvida: ['Devolvida para ajustes', 'chip er'] };
@@ -547,14 +613,15 @@ class Component extends DCLogic {
 
     const screen = { mural: role === 'aluno' && view === 'mural', detalhe: role === 'aluno' && view === 'detalhe', candidatar: role === 'aluno' && view === 'candidatar', minhas: role === 'aluno' && view === 'minhas', cert: role === 'aluno' && view === 'cert',
       desafios: role === 'empresa' && view === 'desafios', novo: role === 'empresa' && view === 'novo', candidatos: role === 'empresa' && view === 'candidatos', match: role === 'prof' && view === 'match',
-      projeto: view === 'projeto' && role !== 'terceiro', verificar: role === 'terceiro' };
-    const rcert = s.myCert;
+      projeto: view === 'projeto' && role !== 'guest', verificar: role === 'guest' && view === 'verificar',
+      login: role === 'guest' && view === 'login', cadastro: role === 'guest' && view === 'cadastro', recuperar: role === 'guest' && view === 'recuperar' };
+    const rcert = [...s.certs].reverse().find((c) => c.email && c.email === email) || null;
 
     return {
-      roles, nav, roleName: names[role], bell: s.bell, noteCount: myNotes.length, noNotes: myNotes.length === 0, myNotes, toast: s.toast,
+      nav, roleName: names[role], loggedIn: !!auth, userName: uname, bell: s.bell, noteCount: myNotes.length, noNotes: myNotes.length === 0, myNotes, toast: s.toast,
       toggleBell: () => set({ bell: !s.bell }),
       reset: () => { clearTimeout(this._t); this.setState(this.seed()); },
-      s: screen, go: { mural: go('mural'), detalhe: go('detalhe'), desafios: go('desafios'), novo: go('novo') },
+      s: screen, go: { mural: go('mural'), detalhe: go('detalhe'), desafios: go('desafios'), novo: go('novo'), login: go('login'), cadastro: go('cadastro'), recuperar: go('recuperar'), verificar: go('verificar') },
       courses: COURSES, types: TYPES,
       q: s.q, course: s.course, type: s.type,
       onQ: (e) => set({ q: e.target.value }), onCourse: (e) => set({ course: e.target.value }), onType: (e) => set({ type: e.target.value }),
@@ -566,9 +633,9 @@ class Component extends DCLogic {
       sendApply: (e) => {
         if (e && e.preventDefault) e.preventDefault();
         if (!s.form.just.trim() || !s.form.skills.trim()) { set({ form: { ...s.form, err: 'Preencha a justificativa de interesse e o resumo de competências.' } }); return; }
-        const k = { id: 'me-' + det.id, chId: det.id, mine: true, name: ME.name, course: ME.curso, just: s.form.just, skills: s.form.skills, status: 'enviada' };
-        this.setState({ cands: [...s.cands.filter((x) => x.id !== k.id), k], view: 'minhas', notes: det.mine ? addNotes([['empresa', 'Nova candidatura de ' + ME.name + ' para “' + det.title + '”.']]) : s.notes });
-        say('Candidatura registrada. ' + (det.mine ? 'A organização foi notificada.' : det.org + ' será notificada.'));
+        const k = { id: 'me-' + email + '-' + det.id, chId: det.id, email, matricula: ME.matricula, name: ME.name, course: ME.curso, just: s.form.just, skills: s.form.skills, status: 'enviada' };
+        this.setState({ cands: [...s.cands.filter((x) => x.id !== k.id), k], view: 'minhas', notes: det.owner ? addNotes([['empresa', 'Nova candidatura de ' + ME.name + ' para “' + det.title + '”.']]) : s.notes });
+        say('Candidatura registrada. ' + (det.owner ? 'A organização foi notificada.' : det.org + ' será notificada.'));
       },
       myApps: { list: myApps, empty: myApps.length === 0 },
       noCert: !rcert, hasCert: !!rcert, myCert: rcert || {}, share: s.share,
@@ -581,7 +648,7 @@ class Component extends DCLogic {
       publish: (e) => {
         if (e && e.preventDefault) e.preventDefault();
         if (nfMissing.length) { set({ nfErr: 'x' }); return; }
-        const c = { id: 'n' + (s.chs.length + 1), mine: true, org: 'ONG Horta Viva', title: s.nf.title.trim(), course: s.nf.course, type: s.nf.type, status: 'Disponível', desc: s.nf.desc.trim(), reqs: s.nf.reqs.split('\n').map((x) => x.trim()).filter(Boolean), data: s.nf.data.trim() || 'Nenhum dado anexado.' };
+        const c = { id: 'n' + (s.chs.length + 1), owner: email, org: uname, title: s.nf.title.trim(), course: s.nf.course, type: s.nf.type, status: 'Disponível', desc: s.nf.desc.trim(), reqs: s.nf.reqs.split('\n').map((x) => x.trim()).filter(Boolean), data: s.nf.data.trim() || 'Nenhum dado anexado.' };
         this.setState({ chs: [c, ...s.chs], view: 'desafios', nfErr: '', nf: { title: '', desc: '', reqs: '', course: '', type: 'Sistema / Software', data: '' } });
         say('Desafio publicado no Mural com status “Disponível”.');
       },
@@ -594,7 +661,7 @@ class Component extends DCLogic {
         this.setState({
           match: { ...s.match, status: 'aprovado' }, cands: s.cands.map((x) => x.id === k.id ? { ...x, status: 'aprovada' } : x),
           chs: s.chs.map((c) => c.id === ch.id ? { ...c, status: 'Em andamento' } : c),
-          project: { chId: ch.id, mine: k.mine, student: k.name, status: 'andamento', delivery: null, cards: first, nextId: 10,
+          project: { chId: ch.id, email: k.email, studentMat: k.matricula, studentCurso: k.course, profName: uname, student: k.name, status: 'andamento', delivery: null, cards: first, nextId: 10,
             msgs: [{ who: 'Plataforma Elo', role: 'Sistema', time: now(), text: 'Workspace criado após a aprovação do match. Acesso restrito aos três participantes (RN5).', file: '' }], log: [now() + ' · Workspace criado'] },
           lastDecision: 'Match aprovado. O workspace a três foi criado e aluno e empresa foram notificados.', rej: '', rejErr: '',
           notes: addNotes([['aluno', 'Match aprovado pelo orientador. Seu workspace já está disponível em “Meu projeto”.'], ['empresa', 'O orientador aprovou o match com ' + k.name + '. O workspace foi criado.']])
@@ -650,10 +717,10 @@ class Component extends DCLogic {
       approveDelivery: () => {
         const ch = chOf(proj.chId);
         const rnd = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
-        const cert = { code: 'ELO-2026-' + rnd() + '-' + rnd(), name: proj.student, matricula: ME.matricula, curso: ME.curso, title: ch.title, org: ch.org, date: '09/12/2026' };
+        const cert = { code: 'ELO-2026-' + rnd() + '-' + rnd(), name: proj.student, email: proj.email, matricula: proj.studentMat, curso: proj.studentCurso, title: ch.title, org: ch.org, date: '09/12/2026' };
         this.setState({ project: { ...proj, status: 'concluido', delivery: { ...dl, status: 'aprovada' }, cards: proj.cards.map((c) => c.id === 'final' ? { ...c, col: 3 } : c), log: [now() + ' · Entrega aprovada; desafio concluído', ...proj.log].slice(0, 6) },
           chs: s.chs.map((c) => c.id === ch.id ? { ...c, status: 'Concluído' } : c), cands: s.cands.map((k) => k.mine && k.chId === ch.id ? { ...k, status: 'concluida' } : k),
-          myCert: proj.mine ? cert : s.myCert, certs: [...s.certs, cert], fb: '', fbErr: '',
+          certs: [...s.certs, cert], fb: '', fbErr: '',
           notes: addNotes([['aluno', 'Sua entrega foi aprovada! Certificado digital emitido: ' + cert.code], ['prof', 'A entrega de “' + ch.title + '” foi aprovada pela empresa/ONG.']]) });
         say('Entrega aprovada. Certificado digital emitido automaticamente (UC 11).');
       },
@@ -662,6 +729,46 @@ class Component extends DCLogic {
         this.setState({ project: { ...proj, delivery: { ...dl, status: 'devolvida', fb: s.fb.trim() }, cards: proj.cards.map((c) => c.id === 'final' ? { ...c, col: 1 } : c), log: [now() + ' · Entrega devolvida; desafio voltou a Desenvolvendo', ...proj.log].slice(0, 6) },
           fb: '', fbErr: '', notes: addNotes([['aluno', 'Sua entrega foi devolvida para ajustes. Veja o parecer na aba “Entrega final”.']]) });
         say('Entrega devolvida. Nenhum certificado é emitido antes da aprovação (RN2).');
+      },
+      demoUsers: s.users.slice(0, 3).map((u) => ({ label: names[u.role] + ' — ' + u.name, email: u.email, use: () => set({ lf: { email: u.email, senha: u.senha, err: '' } }) })),
+      lf: s.lf, flf: { email: fld('lf', 'email'), senha: fld('lf', 'senha') },
+      login: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const em = s.lf.email.trim().toLowerCase();
+        if (!em || !s.lf.senha) { set({ lf: { ...s.lf, err: 'Informe o e-mail e a senha.' } }); return; }
+        const u = s.users.find((x) => x.email === em && x.senha === s.lf.senha);
+        if (!u) { set({ lf: { ...s.lf, err: 'E-mail ou senha incorretos. Confira os dados e tente novamente.' } }); return; }
+        this.setState({ auth: { email: u.email, role: u.role, name: u.name, id: u.id, extra: u.extra }, view: homes[u.role], lf: { email: '', senha: '', err: '' }, bell: false, ptab: 'chat' });
+        say('Bem-vindo(a), ' + u.name + '.');
+      },
+      logout: () => { set({ auth: null, view: 'login', bell: false, giveUp: false, share: false, ptab: 'chat' }); say('Você saiu da conta.'); },
+      rf: s.rf, frf: { name: fld('rf', 'name'), id: fld('rf', 'id'), extra: fld('rf', 'extra'), email: fld('rf', 'email'), senha: fld('rf', 'senha'), senha2: fld('rf', 'senha2') },
+      rl: RL[s.rf.role], rfSel: s.rf.role !== 'empresa', rfTxt: s.rf.role === 'empresa',
+      rfRoles: ['aluno', 'empresa', 'prof'].map((r) => ({ label: names[r], on: s.rf.role === r, cls: 'pill' + (s.rf.role === r ? ' on' : ''), pick: () => set({ rf: { ...s.rf, role: r, id: '', extra: '', err: '' } }) })),
+      onLgpd: (e) => { const v = e.target.checked; this.setState((st) => ({ rf: { ...st.rf, lgpd: v } })); },
+      register: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const r = s.rf, rr = RL[r.role], em = r.email.trim().toLowerCase(), errs = [];
+        if (!r.name.trim()) errs.push(rr.name);
+        if (!r.id.trim()) errs.push(rr.id);
+        else if (r.role === 'empresa' && r.id.replace(/\D/g, '').length !== 14) errs.push('CNPJ com 14 dígitos');
+        else if (r.role === 'aluno' && !/^\d{6,}$/.test(r.id.trim())) errs.push('matrícula numérica com ao menos 6 dígitos');
+        if (!r.extra.trim()) errs.push(rr.extra);
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) errs.push('e-mail válido');
+        if (r.senha.length < 8) errs.push('senha com no mínimo 8 caracteres');
+        else if (r.senha !== r.senha2) errs.push('confirmação igual à senha');
+        if (!r.lgpd) errs.push('aceite do tratamento de dados (LGPD)');
+        if (errs.length) { set({ rf: { ...r, err: 'Corrija os campos: ' + errs.join('; ') + '.' } }); return; }
+        if (s.users.some((u) => u.email === em)) { set({ rf: { ...r, err: 'Este e-mail já está cadastrado. Entre na sua conta ou recupere a senha.' } }); return; }
+        this.setState({ users: [...s.users, { email: em, senha: r.senha, role: r.role, name: r.name.trim(), id: r.id.trim(), extra: r.extra.trim() }], view: 'login', lf: { email: em, senha: '', err: '' },
+          rf: { role: 'aluno', name: '', id: '', extra: '', email: '', senha: '', senha2: '', lgpd: false, err: '' } });
+        say('Conta criada com sucesso. Entre com seu e-mail e senha.');
+      },
+      rec: s.rec, frec: { email: fld('rec', 'email') },
+      recover: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (!s.rec.email.trim()) { set({ rec: { ...s.rec, err: 'Informe o e-mail da conta.', done: false } }); return; }
+        set({ rec: { ...s.rec, err: '', done: true } });
       },
       vcode: s.vcode, vbot: s.vbot, vr,
       onVcode: (e) => set({ vcode: e.target.value }), onBot: (e) => set({ vbot: e.target.checked }),

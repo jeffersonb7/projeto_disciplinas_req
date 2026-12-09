@@ -1,6 +1,6 @@
 # Telas da Plataforma Elo para o Figma
 
-11 telas em SVG (1280 px de largura), preenchidas com dados fictícios do cenário da demo.
+13 telas em SVG (1280 px de largura), preenchidas com dados fictícios do cenário da demo.
 
 Como importar: no Figma, arraste os arquivos `.svg` para o canvas (ou use File > Place image). Cada SVG vira um grupo com camadas editáveis (textos, retângulos, cores).
 
@@ -21,3 +21,5 @@ Observação: o SVG não traz componentes nem auto layout. Transforme botões, c
 | 09-entrega-final-e-validacao | Entrega e parecer | UC 09 / UC 10 |
 | 10-certificado-digital | Certificado e compartilhamento | UC 11 / UC 12 |
 | 11-verificar-certificado | Verificação pública | UC 13 |
+| 12-login | Entrar, com contas de demonstração | RN3 |
+| 13-criar-conta | Cadastro de aluno, empresa/ONG ou professor | RN3 |
