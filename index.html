@@ -466,10 +466,11 @@ class Component extends DCLogic {
       auth: null, view: 'login', users: [
         { email: 'marina.costa@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Marina Costa', id: '2024001234', extra: 'Tecnologia da Informação', note: 'Sem projeto: faz o fluxo completo' },
         { email: 'contato@hortaviva.org', senha: 'elo12345', role: 'empresa', name: 'ONG Horta Viva', id: '12.345.678/0001-90', extra: 'Ana Ribeiro', note: 'Dona dos desafios e do projeto do Rafael' },
-        { email: 'helena.rocha@ufrn.br', senha: 'elo12345', role: 'prof', name: 'Prof.ª Helena Rocha', id: '1234567', extra: 'Tecnologia da Informação', note: 'Orientadora do projeto do Rafael' },
+        { email: 'helena.rocha@ufrn.br', senha: 'elo12345', role: 'prof', name: 'Prof.ª Helena Rocha', id: '1234567', extra: 'Tecnologia da Informação', note: 'Orientadora dos projetos do Rafael e da Camila; tem um match pendente para avaliar' },
         { email: 'carlos.mendes@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Carlos Eduardo Mendes', id: '2023014567', extra: 'Administração', note: 'Já tem certificado emitido' },
         { email: 'rafael.lima@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Rafael Lima', id: '2024005512', extra: 'Tecnologia da Informação', note: 'Já tem projeto em andamento' },
-        { email: 'camila.duarte@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Camila Duarte', id: '2023018820', extra: 'Administração', note: 'Entrega final enviada, aguardando validação' }
+        { email: 'camila.duarte@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Camila Duarte', id: '2023018820', extra: 'Administração', note: 'Entrega final enviada, aguardando validação' },
+        { email: 'beatriz.nunes@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Beatriz Nunes', id: '2024007781', extra: 'Tecnologia da Informação', note: 'Selecionada pela ONG; match aguardando o orientador' }
       ],
       lf: { email: '', senha: '', err: '' }, rf: { role: 'aluno', name: '', id: '', extra: '', email: '', senha: '', senha2: '', lgpd: false, err: '' }, rec: { email: '', done: false, err: '' },
       ptab: 'chat', bell: false, toast: '',
@@ -499,12 +500,12 @@ class Component extends DCLogic {
       ],
       cands: [
         { id: 'k1', chId: 'c1', email: 'lucas.ferreira@aluno.ufrn.br', matricula: '2024009034', name: 'Lucas Ferreira', course: 'Tecnologia da Informação', just: 'Já atuei em projetos de controle de estoque e quero aplicar no meu TCC.', skills: 'Python, SQL, modelagem de dados.', status: 'enviada' },
-        { id: 'k2', chId: 'c1', email: 'beatriz.nunes@aluno.ufrn.br', matricula: '2024007781', name: 'Beatriz Nunes', course: 'Tecnologia da Informação', just: 'Trabalho com voluntariado e conheço a rotina de ONGs.', skills: 'JavaScript, UX, levantamento de requisitos.', status: 'enviada' },
+        { id: 'k2', chId: 'c1', email: 'beatriz.nunes@aluno.ufrn.br', matricula: '2024007781', name: 'Beatriz Nunes', course: 'Tecnologia da Informação', just: 'Trabalho com voluntariado e conheço a rotina de ONGs.', skills: 'JavaScript, UX, levantamento de requisitos.', status: 'selecionada' },
         { id: 'k3', chId: 'c6', email: 'carlos.mendes@aluno.ufrn.br', matricula: '2023014567', name: 'Carlos Eduardo Mendes', course: 'Administração', just: 'Tenho interesse em gestão de pessoas no terceiro setor.', skills: 'Gestão de processos, planejamento e análise de indicadores.', status: 'concluida' },
         { id: 'k4', chId: 'c7', email: 'rafael.lima@aluno.ufrn.br', matricula: '2024005512', name: 'Rafael Lima', course: 'Tecnologia da Informação', just: 'Quero aplicar modelagem de dados em um problema real de agenda.', skills: 'Python, SQL, modelagem de dados.', status: 'aprovada' },
         { id: 'k5', chId: 'c2', email: 'camila.duarte@aluno.ufrn.br', matricula: '2023018820', name: 'Camila Duarte', course: 'Administração', just: 'Quero redesenhar processos de acolhida no terceiro setor.', skills: 'Mapeamento de processos, BPMN e indicadores.', status: 'aprovada' }
       ],
-      match: null, projects: [
+      match: { candId: 'k2', chId: 'c1', status: 'pendente' }, projects: [
         { id: 'p-seed', chId: 'c7', email: 'rafael.lima@aluno.ufrn.br', studentMat: '2024005512', studentCurso: 'Tecnologia da Informação', profName: 'Prof.ª Helena Rocha', profEmail: 'helena.rocha@ufrn.br', student: 'Rafael Lima', status: 'andamento', delivery: null, nextId: 20,
           cards: [{ id: 1, t: 'Levantar regras de escala dos turnos', col: 3 }, { id: 2, t: 'Modelar agenda semanal', col: 1 }, { id: 3, t: 'Protótipo da tela de inscrição em turnos', col: 1 }, { id: 4, t: 'Definir notificações de lembrete', col: 0 }],
           msgs: [
@@ -524,7 +525,7 @@ class Component extends DCLogic {
           log: ['14:20 · Entrega final enviada; desafio em Validação', '11:30 · Aluno moveu “Definir indicadores de acompanhamento” para Concluído', '10:00 · Workspace criado'] }
       ], pid: '', myCert: null, lastDecision: '',
       certs: [{ code: 'ELO-2026-A1B2-C3D4', email: 'carlos.mendes@aluno.ufrn.br', name: 'Carlos Eduardo Mendes', matricula: '2023014567', curso: 'Administração', title: 'Plano de captação de voluntários', org: 'Casa Girassol', date: '14/11/2026' }],
-      notes: [], msg: '', file: '', msgErr: '', newCard: '',
+      notes: [{ to: 'prof', text: 'Nova solicitação de match para validar: Beatriz Nunes × Painel de controle de doações.' }], msg: '', file: '', msgErr: '', newCard: '',
       dv: { summary: '', links: '', err: '' }, fb: '', fbErr: '', rej: '', rejErr: '',
       giveUp: false, giveReason: '', giveErr: '', share: false,
       vcode: '', vbot: false, vres: null
