@@ -84,8 +84,8 @@ ul.pl{margin:6px 0 0;padding-left:20px;line-height:1.55}
   <div class="card" style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px">
    <p class="uc" style="margin:0">Contas de demonstração</p>
    <p class="mut" style="margin:0;font-size:14px">Senha de todas: <strong style="font-family:ui-monospace,Menlo,monospace">elo12345</strong></p>
-   <sc-for list="{{ demoUsers }}" as="u" hint-placeholder-count="3">
-    <div class="row" style="justify-content:space-between;border-top:1px solid #DDE2DB;padding-top:12px"><div><strong style="font-size:14px">{{ u.label }}</strong><br><span class="mut" style="font-size:13px">{{ u.email }}</span></div><button type="button" class="btn s sm" onClick="{{ u.use }}">Usar conta</button></div>
+   <sc-for list="{{ demoUsers }}" as="u" hint-placeholder-count="5">
+    <div class="row" style="justify-content:space-between;border-top:1px solid #DDE2DB;padding-top:12px"><div><strong style="font-size:14px">{{ u.label }}</strong><br><span class="mut" style="font-size:13px">{{ u.email }}</span><br><span class="chip" style="margin-top:4px">{{ u.note }}</span></div><button type="button" class="btn s sm" onClick="{{ u.use }}">Usar conta</button></div>
    </sc-for>
    <div style="border-top:1px solid #DDE2DB;padding-top:12px"><button type="button" class="btn s sm" onClick="{{ go.verificar }}">Verificar certificado sem login</button></div>
   </div>
@@ -330,6 +330,7 @@ ul.pl{margin:6px 0 0;padding-left:20px;line-height:1.55}
    <div class="row"><span class="{{ p.chipCls }}">{{ p.statusTxt }}</span>
     <sc-if value="{{ p.canGiveUp }}" hint-placeholder-val="{{ false }}"><button class="btn d sm" onClick="{{ giveStart }}">Desistir / Reabrir desafio</button></sc-if></div>
   </div>
+  <sc-if value="{{ multi }}" hint-placeholder-val="{{ false }}"><div style="max-width:520px"><label class="lb" for="pj">Projeto</label><select id="pj" class="in" value="{{ pid }}" onChange="{{ onPid }}"><sc-for list="{{ plist }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></div></sc-if>
   <sc-if value="{{ giveUp }}" hint-placeholder-val="{{ false }}">
    <div class="card" style="border-color:#B3261E;display:flex;flex-direction:column;gap:12px" role="dialog" aria-label="Confirmar desistência">
     <p class="uc" style="margin:0;color:#8F1C15">UC 08 · RF11</p>
@@ -463,9 +464,11 @@ class Component extends DCLogic {
   seed() {
     return {
       auth: null, view: 'login', users: [
-        { email: 'marina.costa@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Marina Costa', id: '2024001234', extra: 'Tecnologia da Informação' },
-        { email: 'contato@hortaviva.org', senha: 'elo12345', role: 'empresa', name: 'ONG Horta Viva', id: '12.345.678/0001-90', extra: 'Ana Ribeiro' },
-        { email: 'helena.rocha@ufrn.br', senha: 'elo12345', role: 'prof', name: 'Prof.ª Helena Rocha', id: '1234567', extra: 'Tecnologia da Informação' }
+        { email: 'marina.costa@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Marina Costa', id: '2024001234', extra: 'Tecnologia da Informação', note: 'Sem projeto: faz o fluxo completo' },
+        { email: 'contato@hortaviva.org', senha: 'elo12345', role: 'empresa', name: 'ONG Horta Viva', id: '12.345.678/0001-90', extra: 'Ana Ribeiro', note: 'Dona dos desafios e do projeto do Rafael' },
+        { email: 'helena.rocha@ufrn.br', senha: 'elo12345', role: 'prof', name: 'Prof.ª Helena Rocha', id: '1234567', extra: 'Tecnologia da Informação', note: 'Orientadora do projeto do Rafael' },
+        { email: 'carlos.mendes@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Carlos Eduardo Mendes', id: '2023014567', extra: 'Administração', note: 'Já tem certificado emitido' },
+        { email: 'rafael.lima@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Rafael Lima', id: '2024005512', extra: 'Tecnologia da Informação', note: 'Já tem projeto em andamento' }
       ],
       lf: { email: '', senha: '', err: '' }, rf: { role: 'aluno', name: '', id: '', extra: '', email: '', senha: '', senha2: '', lgpd: false, err: '' }, rec: { email: '', done: false, err: '' },
       ptab: 'chat', bell: false, toast: '',
@@ -479,6 +482,10 @@ class Component extends DCLogic {
         { id: 'c2', owner: 'contato@hortaviva.org', org: 'ONG Horta Viva', title: 'Reorganização do fluxo de voluntários', course: 'Administração', type: 'Processo', status: 'Disponível',
           desc: 'A entrada de novos voluntários é feita por mensagens e muitos desistem antes do primeiro turno. Queremos mapear e redesenhar o processo de captação, treinamento e escala.',
           reqs: ['Mapeamento do processo atual', 'Proposta do processo futuro', 'Indicadores de acompanhamento'], data: 'Lista de voluntários (últimos 12 meses) e roteiro atual de acolhida.' },
+        { id: 'c6', owner: null, org: 'Casa Girassol', title: 'Plano de captação de voluntários', course: 'Administração', type: 'Processo', status: 'Concluído',
+          desc: 'Estruturar um plano para atrair e reter voluntários nas campanhas anuais da instituição.', reqs: ['Diagnóstico da captação atual', 'Plano de ação', 'Indicadores de acompanhamento'], data: 'Histórico de campanhas e lista de voluntários (anonimizada).' },
+        { id: 'c7', owner: 'contato@hortaviva.org', org: 'ONG Horta Viva', title: 'Controle de escala dos voluntários', course: 'Tecnologia da Informação', type: 'Sistema / Software', status: 'Em andamento',
+          desc: 'Os turnos de voluntários são combinados por mensagem e geram conflitos de horário. Precisamos de uma agenda semanal com inscrição em turnos e lembretes.', reqs: ['Agenda semanal por turno', 'Inscrição e cancelamento de turnos', 'Lembretes automáticos'], data: 'Planilha de turnos dos últimos 6 meses.' },
         { id: 'c3', owner: null, org: 'Casa Girassol', title: 'Identidade visual da campanha de inverno', course: 'Design', type: 'Identidade e comunicação', status: 'Disponível',
           desc: 'Campanha anual de arrecadação de agasalhos sem identidade própria. Buscamos uma linha visual aplicável a cartazes, redes sociais e camisetas de voluntários.',
           reqs: ['Marca da campanha', 'Kit de peças para redes sociais', 'Manual de uso resumido'], data: 'Peças de edições anteriores e fotos autorizadas.' },
@@ -490,11 +497,22 @@ class Component extends DCLogic {
           reqs: ['Agenda por profissional', 'Lembretes ao assistido', 'Painel de ocupação'], data: 'Modelo da agenda atual (sem dados pessoais).' }
       ],
       cands: [
-        { id: 'k1', chId: 'c1', email: 'rafael.lima@aluno.ufrn.br', matricula: '2024005512', name: 'Rafael Lima', course: 'Tecnologia da Informação', just: 'Já atuei em projetos de controle de estoque e quero aplicar no meu TCC.', skills: 'Python, SQL, modelagem de dados.', status: 'enviada' },
-        { id: 'k2', chId: 'c1', email: 'beatriz.nunes@aluno.ufrn.br', matricula: '2024007781', name: 'Beatriz Nunes', course: 'Tecnologia da Informação', just: 'Trabalho com voluntariado e conheço a rotina de ONGs.', skills: 'JavaScript, UX, levantamento de requisitos.', status: 'enviada' }
+        { id: 'k1', chId: 'c1', email: 'lucas.ferreira@aluno.ufrn.br', matricula: '2024009034', name: 'Lucas Ferreira', course: 'Tecnologia da Informação', just: 'Já atuei em projetos de controle de estoque e quero aplicar no meu TCC.', skills: 'Python, SQL, modelagem de dados.', status: 'enviada' },
+        { id: 'k2', chId: 'c1', email: 'beatriz.nunes@aluno.ufrn.br', matricula: '2024007781', name: 'Beatriz Nunes', course: 'Tecnologia da Informação', just: 'Trabalho com voluntariado e conheço a rotina de ONGs.', skills: 'JavaScript, UX, levantamento de requisitos.', status: 'enviada' },
+        { id: 'k3', chId: 'c6', email: 'carlos.mendes@aluno.ufrn.br', matricula: '2023014567', name: 'Carlos Eduardo Mendes', course: 'Administração', just: 'Tenho interesse em gestão de pessoas no terceiro setor.', skills: 'Gestão de processos, planejamento e análise de indicadores.', status: 'concluida' },
+        { id: 'k4', chId: 'c7', email: 'rafael.lima@aluno.ufrn.br', matricula: '2024005512', name: 'Rafael Lima', course: 'Tecnologia da Informação', just: 'Quero aplicar modelagem de dados em um problema real de agenda.', skills: 'Python, SQL, modelagem de dados.', status: 'aprovada' }
       ],
-      match: null, project: null, myCert: null, lastDecision: '',
-      certs: [{ code: 'ELO-2026-A1B2-C3D4', name: 'Carlos Eduardo Mendes', matricula: '2023014567', curso: 'Administração' }],
+      match: null, projects: [
+        { id: 'p-seed', chId: 'c7', email: 'rafael.lima@aluno.ufrn.br', studentMat: '2024005512', studentCurso: 'Tecnologia da Informação', profName: 'Prof.ª Helena Rocha', profEmail: 'helena.rocha@ufrn.br', student: 'Rafael Lima', status: 'andamento', delivery: null, nextId: 20,
+          cards: [{ id: 1, t: 'Levantar regras de escala dos turnos', col: 3 }, { id: 2, t: 'Modelar agenda semanal', col: 1 }, { id: 3, t: 'Protótipo da tela de inscrição em turnos', col: 1 }, { id: 4, t: 'Definir notificações de lembrete', col: 0 }],
+          msgs: [
+            { who: 'Plataforma Elo', role: 'Sistema', time: '08:30', text: 'Workspace criado após a aprovação do match. Acesso restrito aos três participantes (RN5).', file: '' },
+            { who: 'Prof.ª Helena Rocha', role: 'Professor Orientador', time: '08:42', text: 'Rafael, o escopo está aprovado. Priorize a regra de escala por turno antes da interface.', file: '' },
+            { who: 'Rafael Lima', role: 'Aluno', time: '09:05', text: 'Entendido. Subi o levantamento das regras de escala com a coordenação.', file: 'regras-de-escala.pdf' },
+            { who: 'ONG Horta Viva', role: 'Empresa / ONG', time: '09:20', text: 'Ótimo! Vamos validar a agenda semanal na reunião de quinta.', file: '' }],
+          log: ['09:12 · Aluno moveu “Levantar regras de escala dos turnos” para Concluído', '08:50 · Aluno moveu “Modelar agenda semanal” para Desenvolvendo', '08:30 · Workspace criado'] }
+      ], pid: '', myCert: null, lastDecision: '',
+      certs: [{ code: 'ELO-2026-A1B2-C3D4', email: 'carlos.mendes@aluno.ufrn.br', name: 'Carlos Eduardo Mendes', matricula: '2023014567', curso: 'Administração', title: 'Plano de captação de voluntários', org: 'Casa Girassol', date: '14/11/2026' }],
       notes: [], msg: '', file: '', msgErr: '', newCard: '',
       dv: { summary: '', links: '', err: '' }, fb: '', fbErr: '', rej: '', rejErr: '',
       giveUp: false, giveReason: '', giveErr: '', share: false,
@@ -505,14 +523,23 @@ class Component extends DCLogic {
     const s0 = this.state, auth = s0.auth, view = s0.view;
     const role = auth ? auth.role : 'guest', email = auth ? auth.email : '', uname = auth ? auth.name : '';
     const s = { ...s0, chs: s0.chs.map((c) => ({ ...c, mine: c.owner === email })), cands: s0.cands.map((k) => ({ ...k, mine: k.email === email })),
-      project: s0.project ? { ...s0.project, mine: s0.project.email === email } : null };
+    };
     const ME = role === 'aluno' ? { name: auth.name, matricula: auth.id, curso: auth.extra } : { name: '', matricula: '', curso: '' };
     const COURSES = ['Administração', 'Design', 'Engenharia', 'Tecnologia da Informação'];
     const RL = { aluno: { name: 'Nome completo', id: 'Matrícula', extra: 'Curso', ph: 'Somente números' }, empresa: { name: 'Nome da organização', id: 'CNPJ', extra: 'Responsável pelo cadastro', ph: '00.000.000/0000-00' }, prof: { name: 'Nome completo', id: 'SIAPE', extra: 'Curso / área de atuação', ph: 'Número do SIAPE' } };
     const TYPES = ['Diagnóstico', 'Identidade e comunicação', 'Processo', 'Sistema / Software'];
     const chOf = (id) => s.chs.find((c) => c.id === id) || s.chs[0];
-    const proj = s.project;
-    const activeMine = !!(proj && proj.mine && proj.status === 'andamento');
+    const chOwner = (id) => (s0.chs.find((c) => c.id === id) || {}).owner;
+    const visible = s0.projects.filter((x) => role === 'aluno' ? x.email === email : role === 'empresa' ? chOwner(x.chId) === email : role === 'prof' ? x.profEmail === email : false).map((x) => ({ ...x, mine: x.email === email }));
+    const proj = visible.find((x) => x.id === s0.pid) || [...visible].reverse().find((x) => x.status === 'andamento') || visible[visible.length - 1] || null;
+    const activeMine = visible.some((x) => x.mine && x.status === 'andamento');
+    const put = (o) => {
+      const { project: np, ...rest } = o;
+      let list = s0.projects;
+      if (np === null) list = list.filter((x) => x.id !== proj.id);
+      else if (np) { const q = { ...np, id: np.id || 'p' + (list.length + 1) + '-' + Date.now() }; list = list.some((x) => x.id === q.id) ? list.map((x) => x.id === q.id ? q : x) : [...list, q]; rest.pid = q.id; }
+      this.setState({ ...rest, projects: list });
+    };
     const set = (o) => this.setState(o);
     const patch = (o, to, text) => {
       const n = to ? [{ to, text }, ...s.notes].slice(0, 12) : s.notes;
@@ -547,7 +574,7 @@ class Component extends DCLogic {
     const myApps = s.cands.filter((k) => k.mine).map((k) => ({ title: chOf(k.chId).title, org: chOf(k.chId).org, statusTxt: STATUS[k.status][0], chipCls: STATUS[k.status][1] }));
 
     // empresa
-    const busy = (s.match && s.match.status === 'pendente') || (proj && proj.status === 'andamento');
+    const busy = (s.match && s.match.status === 'pendente') || s0.projects.some((x) => x.chId === s.selId && x.status === 'andamento');
     const ownList = s.chs.filter((c) => c.mine).map((c) => {
       const n = s.cands.filter((k) => k.chId === c.id && ['enviada', 'selecionada'].includes(k.status)).length;
       return { ...c, candText: n + (n === 1 ? ' candidatura ativa' : ' candidaturas ativas'), chipCls: c.status === 'Disponível' ? 'chip ok' : c.status === 'Concluído' ? 'chip' : 'chip wr', open: () => set({ selId: c.id, view: 'candidatos' }) };
@@ -593,7 +620,7 @@ class Component extends DCLogic {
     const moveCard = (id, dir) => {
       const c = cardsAll.find((x) => x.id === id);
       const to = c.col + dir;
-      this.setState({ project: { ...proj, cards: cardsAll.map((x) => x.id === id ? { ...x, col: to } : x), log: [now() + ' · ' + names[role] + ' moveu “' + c.t + '” para ' + COLS[to], ...proj.log].slice(0, 6) } });
+      put({ project: { ...proj, cards: cardsAll.map((x) => x.id === id ? { ...x, col: to } : x), log: [now() + ' · ' + names[role] + ' moveu “' + c.t + '” para ' + COLS[to], ...proj.log].slice(0, 6) } });
     };
     const cols = COLS.map((name, i) => {
       const cs = cardsAll.filter((c) => c.col === i).map((c) => ({ ...c, noLeft: c.col === 0, noRight: c.col === 3, left: () => moveCard(c.id, -1), right: () => moveCard(c.id, 1) }));
@@ -658,10 +685,10 @@ class Component extends DCLogic {
       approveMatch: () => {
         const k = pmCand, ch = pmCh;
         const first = [{ id: 1, t: 'Reunião de alinhamento do escopo', col: 0 }, { id: 2, t: 'Levantar dados disponíveis', col: 1 }];
-        this.setState({
+        put({
           match: { ...s.match, status: 'aprovado' }, cands: s.cands.map((x) => x.id === k.id ? { ...x, status: 'aprovada' } : x),
           chs: s.chs.map((c) => c.id === ch.id ? { ...c, status: 'Em andamento' } : c),
-          project: { chId: ch.id, email: k.email, studentMat: k.matricula, studentCurso: k.course, profName: uname, student: k.name, status: 'andamento', delivery: null, cards: first, nextId: 10,
+          project: { chId: ch.id, email: k.email, studentMat: k.matricula, studentCurso: k.course, profName: uname, profEmail: email, student: k.name, status: 'andamento', delivery: null, cards: first, nextId: 10,
             msgs: [{ who: 'Plataforma Elo', role: 'Sistema', time: now(), text: 'Workspace criado após a aprovação do match. Acesso restrito aos três participantes (RN5).', file: '' }], log: [now() + ' · Workspace criado'] },
           lastDecision: 'Match aprovado. O workspace a três foi criado e aluno e empresa foram notificados.', rej: '', rejErr: '',
           notes: addNotes([['aluno', 'Match aprovado pelo orientador. Seu workspace já está disponível em “Meu projeto”.'], ['empresa', 'O orientador aprovou o match com ' + k.name + '. O workspace foi criado.']])
@@ -676,6 +703,7 @@ class Component extends DCLogic {
           notes: addNotes([['aluno', 'O match foi reprovado pelo orientador: ' + s.rej.trim()], ['empresa', 'O match com ' + k.name + ' foi reprovado. O desafio segue aberto.']]) });
         say('Match reprovado. Aluno e empresa/ONG notificados.');
       },
+      multi: visible.length > 1, pid: proj ? proj.id : '', plist: visible.map((x) => ({ v: x.id, l: chOf(x.chId).title + ' — ' + x.student })), onPid: (e) => set({ pid: e.target.value, ptab: 'chat', giveUp: false }),
       p, ptabs, pt, cols, plog: proj ? proj.log : [],
       msgs: proj ? proj.msgs : [], msg: s.msg, file: s.file, fileOpts: FILES, msgErr: s.msgErr,
       onMsg: (e) => set({ msg: e.target.value }), onFile: (e) => set({ file: e.target.value, msgErr: '' }),
@@ -685,13 +713,13 @@ class Component extends DCLogic {
         if (s.file.endsWith('.mp4')) { set({ msgErr: 'O arquivo excede o tamanho máximo permitido de 25 MB.' }); return; }
         if (!s.msg.trim() && !s.file) { set({ msgErr: 'Escreva uma mensagem ou anexe um arquivo.' }); return; }
         const m = { who: sender[role], role: names[role], time: now(), text: s.msg.trim() || '(arquivo anexado)', file: s.file };
-        this.setState({ project: { ...proj, msgs: [...proj.msgs, m] }, msg: '', file: '', msgErr: '', notes: addNotes(others.map((r) => [r, 'Nova mensagem de ' + sender[role] + ' no workspace.'])) });
+        put({ project: { ...proj, msgs: [...proj.msgs, m] }, msg: '', file: '', msgErr: '', notes: addNotes(others.map((r) => [r, 'Nova mensagem de ' + sender[role] + ' no workspace.'])) });
       },
       newCard: s.newCard, onCard: (e) => set({ newCard: e.target.value }),
       addCard: (e) => {
         if (e && e.preventDefault) e.preventDefault();
         if (!s.newCard.trim()) return;
-        this.setState({ project: { ...proj, nextId: proj.nextId + 1, cards: [...proj.cards, { id: proj.nextId, t: s.newCard.trim(), col: 0 }], log: [now() + ' · ' + names[role] + ' criou “' + s.newCard.trim() + '”', ...proj.log].slice(0, 6) }, newCard: '' });
+        put({ project: { ...proj, nextId: proj.nextId + 1, cards: [...proj.cards, { id: proj.nextId, t: s.newCard.trim(), col: 0 }], log: [now() + ' · ' + names[role] + ' criou “' + s.newCard.trim() + '”', ...proj.log].slice(0, 6) }, newCard: '' });
       },
       giveUp: s.giveUp, giveReason: s.giveReason, giveErr: s.giveErr,
       giveStart: () => set({ giveUp: true, giveErr: '' }), giveCancel: () => set({ giveUp: false, giveReason: '' }),
@@ -699,7 +727,7 @@ class Component extends DCLogic {
       giveConfirm: () => {
         if (!s.giveReason.trim()) { set({ giveErr: 'Informe o motivo para confirmar a desistência.' }); return; }
         const ch = chOf(proj.chId);
-        this.setState({ project: null, giveUp: false, giveReason: '', view: 'mural',
+        put({ project: null, giveUp: false, giveReason: '', view: 'mural',
           chs: s.chs.map((c) => c.id === ch.id ? { ...c, status: 'Disponível' } : c), cands: s.cands.map((k) => k.mine && k.chId === ch.id ? { ...k, status: 'desistiu' } : k),
           notes: addNotes([['empresa', ME.name + ' desistiu de “' + ch.title + '”. O desafio voltou ao Mural.'], ['prof', ME.name + ' desistiu de “' + ch.title + '”. Workspace arquivado.']]) });
         say('Desistência registrada. O desafio voltou ao Mural como “Disponível”.');
@@ -710,7 +738,7 @@ class Component extends DCLogic {
         if (!s.dv.summary.trim() || !s.dv.links.trim()) { set({ dv: { ...s.dv, err: 'Informe o resumo da solução e ao menos um arquivo ou link.' } }); return; }
         const has = proj.cards.some((c) => c.id === 'final');
         const cards = has ? proj.cards.map((c) => c.id === 'final' ? { ...c, col: 2 } : c) : [...proj.cards, { id: 'final', t: 'Entrega final', col: 2 }];
-        this.setState({ project: { ...proj, cards, delivery: { summary: s.dv.summary.trim(), links: s.dv.links.trim(), status: 'avaliacao', fb: '' }, log: [now() + ' · Entrega final enviada; desafio em Validação', ...proj.log].slice(0, 6) }, dv: { summary: '', links: '', err: '' }, notes: addNotes([['empresa', 'A entrega final de “' + chOf(proj.chId).title + '” aguarda sua avaliação.']]) });
+        put({ project: { ...proj, cards, delivery: { summary: s.dv.summary.trim(), links: s.dv.links.trim(), status: 'avaliacao', fb: '' }, log: [now() + ' · Entrega final enviada; desafio em Validação', ...proj.log].slice(0, 6) }, dv: { summary: '', links: '', err: '' }, notes: addNotes([['empresa', 'A entrega final de “' + chOf(proj.chId).title + '” aguarda sua avaliação.']]) });
         say('Entrega registrada. Desafio movido para “Validação”.');
       },
       fb: s.fb, fbErr: s.fbErr, onFb: (e) => set({ fb: e.target.value }),
@@ -718,7 +746,7 @@ class Component extends DCLogic {
         const ch = chOf(proj.chId);
         const rnd = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
         const cert = { code: 'ELO-2026-' + rnd() + '-' + rnd(), name: proj.student, email: proj.email, matricula: proj.studentMat, curso: proj.studentCurso, title: ch.title, org: ch.org, date: '09/12/2026' };
-        this.setState({ project: { ...proj, status: 'concluido', delivery: { ...dl, status: 'aprovada' }, cards: proj.cards.map((c) => c.id === 'final' ? { ...c, col: 3 } : c), log: [now() + ' · Entrega aprovada; desafio concluído', ...proj.log].slice(0, 6) },
+        put({ project: { ...proj, status: 'concluido', delivery: { ...dl, status: 'aprovada' }, cards: proj.cards.map((c) => c.id === 'final' ? { ...c, col: 3 } : c), log: [now() + ' · Entrega aprovada; desafio concluído', ...proj.log].slice(0, 6) },
           chs: s.chs.map((c) => c.id === ch.id ? { ...c, status: 'Concluído' } : c), cands: s.cands.map((k) => k.mine && k.chId === ch.id ? { ...k, status: 'concluida' } : k),
           certs: [...s.certs, cert], fb: '', fbErr: '',
           notes: addNotes([['aluno', 'Sua entrega foi aprovada! Certificado digital emitido: ' + cert.code], ['prof', 'A entrega de “' + ch.title + '” foi aprovada pela empresa/ONG.']]) });
@@ -726,11 +754,11 @@ class Component extends DCLogic {
       },
       redoDelivery: () => {
         if (!s.fb.trim()) { set({ fbErr: 'Registre o parecer com os pontos de ajuste para solicitar refazer.' }); return; }
-        this.setState({ project: { ...proj, delivery: { ...dl, status: 'devolvida', fb: s.fb.trim() }, cards: proj.cards.map((c) => c.id === 'final' ? { ...c, col: 1 } : c), log: [now() + ' · Entrega devolvida; desafio voltou a Desenvolvendo', ...proj.log].slice(0, 6) },
+        put({ project: { ...proj, delivery: { ...dl, status: 'devolvida', fb: s.fb.trim() }, cards: proj.cards.map((c) => c.id === 'final' ? { ...c, col: 1 } : c), log: [now() + ' · Entrega devolvida; desafio voltou a Desenvolvendo', ...proj.log].slice(0, 6) },
           fb: '', fbErr: '', notes: addNotes([['aluno', 'Sua entrega foi devolvida para ajustes. Veja o parecer na aba “Entrega final”.']]) });
         say('Entrega devolvida. Nenhum certificado é emitido antes da aprovação (RN2).');
       },
-      demoUsers: s.users.slice(0, 3).map((u) => ({ label: names[u.role] + ' — ' + u.name, email: u.email, use: () => set({ lf: { email: u.email, senha: u.senha, err: '' } }) })),
+      demoUsers: s.users.filter((u) => u.note).map((u) => ({ label: names[u.role] + ' — ' + u.name, email: u.email, note: u.note, use: () => set({ lf: { email: u.email, senha: u.senha, err: '' } }) })),
       lf: s.lf, flf: { email: fld('lf', 'email'), senha: fld('lf', 'senha') },
       login: (e) => {
         if (e && e.preventDefault) e.preventDefault();
