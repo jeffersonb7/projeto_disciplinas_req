@@ -468,7 +468,8 @@ class Component extends DCLogic {
         { email: 'contato@hortaviva.org', senha: 'elo12345', role: 'empresa', name: 'ONG Horta Viva', id: '12.345.678/0001-90', extra: 'Ana Ribeiro', note: 'Dona dos desafios e do projeto do Rafael' },
         { email: 'helena.rocha@ufrn.br', senha: 'elo12345', role: 'prof', name: 'Prof.ª Helena Rocha', id: '1234567', extra: 'Tecnologia da Informação', note: 'Orientadora do projeto do Rafael' },
         { email: 'carlos.mendes@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Carlos Eduardo Mendes', id: '2023014567', extra: 'Administração', note: 'Já tem certificado emitido' },
-        { email: 'rafael.lima@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Rafael Lima', id: '2024005512', extra: 'Tecnologia da Informação', note: 'Já tem projeto em andamento' }
+        { email: 'rafael.lima@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Rafael Lima', id: '2024005512', extra: 'Tecnologia da Informação', note: 'Já tem projeto em andamento' },
+        { email: 'camila.duarte@aluno.ufrn.br', senha: 'elo12345', role: 'aluno', name: 'Camila Duarte', id: '2023018820', extra: 'Administração', note: 'Entrega final enviada, aguardando validação' }
       ],
       lf: { email: '', senha: '', err: '' }, rf: { role: 'aluno', name: '', id: '', extra: '', email: '', senha: '', senha2: '', lgpd: false, err: '' }, rec: { email: '', done: false, err: '' },
       ptab: 'chat', bell: false, toast: '',
@@ -479,7 +480,7 @@ class Component extends DCLogic {
         { id: 'c1', owner: 'contato@hortaviva.org', org: 'ONG Horta Viva', title: 'Painel de controle de doações', course: 'Tecnologia da Informação', type: 'Sistema / Software', status: 'Disponível',
           desc: 'Registramos doações de alimentos em planilhas soltas e perdemos a visão do que entra, do que sai e do que está para vencer. Precisamos de uma solução simples para acompanhar o estoque e emitir relatórios mensais.',
           reqs: ['Cadastro de doações e doadores', 'Alerta de validade dos itens', 'Relatório mensal em PDF'], data: 'Planilhas de doações de 2025 e 2026 (anonimizadas).' },
-        { id: 'c2', owner: 'contato@hortaviva.org', org: 'ONG Horta Viva', title: 'Reorganização do fluxo de voluntários', course: 'Administração', type: 'Processo', status: 'Disponível',
+        { id: 'c2', owner: 'contato@hortaviva.org', org: 'ONG Horta Viva', title: 'Reorganização do fluxo de voluntários', course: 'Administração', type: 'Processo', status: 'Em andamento',
           desc: 'A entrada de novos voluntários é feita por mensagens e muitos desistem antes do primeiro turno. Queremos mapear e redesenhar o processo de captação, treinamento e escala.',
           reqs: ['Mapeamento do processo atual', 'Proposta do processo futuro', 'Indicadores de acompanhamento'], data: 'Lista de voluntários (últimos 12 meses) e roteiro atual de acolhida.' },
         { id: 'c6', owner: null, org: 'Casa Girassol', title: 'Plano de captação de voluntários', course: 'Administração', type: 'Processo', status: 'Concluído',
@@ -500,7 +501,8 @@ class Component extends DCLogic {
         { id: 'k1', chId: 'c1', email: 'lucas.ferreira@aluno.ufrn.br', matricula: '2024009034', name: 'Lucas Ferreira', course: 'Tecnologia da Informação', just: 'Já atuei em projetos de controle de estoque e quero aplicar no meu TCC.', skills: 'Python, SQL, modelagem de dados.', status: 'enviada' },
         { id: 'k2', chId: 'c1', email: 'beatriz.nunes@aluno.ufrn.br', matricula: '2024007781', name: 'Beatriz Nunes', course: 'Tecnologia da Informação', just: 'Trabalho com voluntariado e conheço a rotina de ONGs.', skills: 'JavaScript, UX, levantamento de requisitos.', status: 'enviada' },
         { id: 'k3', chId: 'c6', email: 'carlos.mendes@aluno.ufrn.br', matricula: '2023014567', name: 'Carlos Eduardo Mendes', course: 'Administração', just: 'Tenho interesse em gestão de pessoas no terceiro setor.', skills: 'Gestão de processos, planejamento e análise de indicadores.', status: 'concluida' },
-        { id: 'k4', chId: 'c7', email: 'rafael.lima@aluno.ufrn.br', matricula: '2024005512', name: 'Rafael Lima', course: 'Tecnologia da Informação', just: 'Quero aplicar modelagem de dados em um problema real de agenda.', skills: 'Python, SQL, modelagem de dados.', status: 'aprovada' }
+        { id: 'k4', chId: 'c7', email: 'rafael.lima@aluno.ufrn.br', matricula: '2024005512', name: 'Rafael Lima', course: 'Tecnologia da Informação', just: 'Quero aplicar modelagem de dados em um problema real de agenda.', skills: 'Python, SQL, modelagem de dados.', status: 'aprovada' },
+        { id: 'k5', chId: 'c2', email: 'camila.duarte@aluno.ufrn.br', matricula: '2023018820', name: 'Camila Duarte', course: 'Administração', just: 'Quero redesenhar processos de acolhida no terceiro setor.', skills: 'Mapeamento de processos, BPMN e indicadores.', status: 'aprovada' }
       ],
       match: null, projects: [
         { id: 'p-seed', chId: 'c7', email: 'rafael.lima@aluno.ufrn.br', studentMat: '2024005512', studentCurso: 'Tecnologia da Informação', profName: 'Prof.ª Helena Rocha', profEmail: 'helena.rocha@ufrn.br', student: 'Rafael Lima', status: 'andamento', delivery: null, nextId: 20,
@@ -510,7 +512,16 @@ class Component extends DCLogic {
             { who: 'Prof.ª Helena Rocha', role: 'Professor Orientador', time: '08:42', text: 'Rafael, o escopo está aprovado. Priorize a regra de escala por turno antes da interface.', file: '' },
             { who: 'Rafael Lima', role: 'Aluno', time: '09:05', text: 'Entendido. Subi o levantamento das regras de escala com a coordenação.', file: 'regras-de-escala.pdf' },
             { who: 'ONG Horta Viva', role: 'Empresa / ONG', time: '09:20', text: 'Ótimo! Vamos validar a agenda semanal na reunião de quinta.', file: '' }],
-          log: ['09:12 · Aluno moveu “Levantar regras de escala dos turnos” para Concluído', '08:50 · Aluno moveu “Modelar agenda semanal” para Desenvolvendo', '08:30 · Workspace criado'] }
+          log: ['09:12 · Aluno moveu “Levantar regras de escala dos turnos” para Concluído', '08:50 · Aluno moveu “Modelar agenda semanal” para Desenvolvendo', '08:30 · Workspace criado'] },
+        { id: 'p-seed2', chId: 'c2', email: 'camila.duarte@aluno.ufrn.br', studentMat: '2023018820', studentCurso: 'Administração', profName: 'Prof.ª Helena Rocha', profEmail: 'helena.rocha@ufrn.br', student: 'Camila Duarte', status: 'andamento', nextId: 20,
+          delivery: { summary: 'Mapeamento do processo atual de captação, proposta do processo futuro em BPMN e painel com 5 indicadores de acompanhamento, como a taxa de desistência antes do primeiro turno e o tempo até a primeira escala.', links: 'processo-futuro.bpmn · manual-de-acolhida.pdf · indicadores.xlsx', status: 'avaliacao', fb: '' },
+          cards: [{ id: 1, t: 'Mapear o processo atual', col: 3 }, { id: 2, t: 'Desenhar a proposta do processo futuro', col: 3 }, { id: 3, t: 'Definir indicadores de acompanhamento', col: 3 }, { id: 'final', t: 'Entrega final', col: 2 }],
+          msgs: [
+            { who: 'Plataforma Elo', role: 'Sistema', time: '10:00', text: 'Workspace criado após a aprovação do match. Acesso restrito aos três participantes (RN5).', file: '' },
+            { who: 'Camila Duarte', role: 'Aluno', time: '10:35', text: 'Mapeei o processo atual com três voluntárias. Segue o diagrama para conferência.', file: 'processo-atual.pdf' },
+            { who: 'Prof.ª Helena Rocha', role: 'Professor Orientador', time: '11:10', text: 'Bom diagnóstico, Camila. Garanta que os indicadores tenham meta e responsável.', file: '' },
+            { who: 'Camila Duarte', role: 'Aluno', time: '14:20', text: 'Entrega final enviada para a avaliação da ONG.', file: '' }],
+          log: ['14:20 · Entrega final enviada; desafio em Validação', '11:30 · Aluno moveu “Definir indicadores de acompanhamento” para Concluído', '10:00 · Workspace criado'] }
       ], pid: '', myCert: null, lastDecision: '',
       certs: [{ code: 'ELO-2026-A1B2-C3D4', email: 'carlos.mendes@aluno.ufrn.br', name: 'Carlos Eduardo Mendes', matricula: '2023014567', curso: 'Administração', title: 'Plano de captação de voluntários', org: 'Casa Girassol', date: '14/11/2026' }],
       notes: [], msg: '', file: '', msgErr: '', newCard: '',
