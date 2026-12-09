@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1011" viewBox="0 0 1280 1011">
+<title>Cadastrar novo desafio (UC 01)</title>
+<rect width="1280" height="1011" fill="#F4F5F1"/>
+<rect x="0" y="0" width="1280" height="112" rx="0" fill="#fff"/>
+<rect x="0" y="111" width="1280" height="1" rx="0" fill="#DDE2DB"/>
+<g id="Logo">
+<circle cx="98" cy="34" r="9" fill="none" stroke="#0E5A52" stroke-width="4"/>
+<circle cx="108" cy="34" r="9" fill="none" stroke="#E0A526" stroke-width="4"/>
+</g>
+<text x="128" y="43" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="26" font-weight="700" fill="#0E5A52" text-anchor="start">Elo</text>
+<text x="220" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">Ver como:</text>
+<rect x="292" y="16" width="70" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="327.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Aluno</text>
+<rect x="370" y="16" width="128" height="36" rx="18" fill="#0E5A52" stroke="#0E5A52" stroke-width="1"/>
+<text x="434.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Empresa / ONG</text>
+<rect x="506" y="16" width="180" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="596.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Professor Orientador</text>
+<rect x="694" y="16" width="187" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="787.5" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Recrutador / Terceiro</text>
+<rect x="920" y="18" width="144" height="34" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="992.0" y="40" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#0E5A52" text-anchor="middle">Notificações · 1</text>
+<rect x="1072" y="18" width="128" height="34" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="1136" y="40" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#0E5A52" text-anchor="middle">Reiniciar demo</text>
+<rect x="80" y="66" width="131" height="46" rx="10" fill="#F4F5F1" stroke="#DDE2DB" stroke-width="1"/>
+<rect x="79" y="100" width="133" height="14" rx="0" fill="#F4F5F1"/>
+<text x="145.5" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">Meus desafios</text>
+<text x="265.5" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Workspace</text>
+<text x="80" y="150" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="700" fill="#0E5A52" text-anchor="start" letter-spacing="0.7">UC 01 · RF1 · EMPRESA / ONG</text>
+<text x="80" y="190" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="34" font-weight="700" fill="#16231F" text-anchor="start">Cadastrar novo desafio</text>
+<text x="80" y="222" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#5A6762" text-anchor="start">Descreva o problema real que você gostaria de ver resolvido por um aluno, com</text>
+<text x="80" y="244.5" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#5A6762" text-anchor="start">acompanhamento de um professor orientador.</text>
+<rect x="80" y="281.0" width="760" height="650" rx="14" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="104" y="314.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#16231F" text-anchor="start">Título *</text>
+<rect x="104" y="323.0" width="712" height="44" rx="10" fill="#fff" stroke="#7A8983" stroke-width="1"/>
+<text x="118" y="350.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Cadastro de beneficiários com QR Code</text>
+<text x="104" y="400.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#16231F" text-anchor="start">Descrição do problema *</text>
+<rect x="104" y="409.0" width="712" height="110" rx="10" fill="#fff" stroke="#7A8983" stroke-width="1"/>
+<text x="118" y="436.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Hoje o cadastro das famílias atendidas é feito em fichas de papel, o que gera</text>
+<text x="118" y="458.5" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">duplicidade e filas na entrega das cestas. Queremos um cadastro digital com</text>
+<text x="118" y="481.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">identificação rápida por QR Code.</text>
+<text x="104" y="552.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#16231F" text-anchor="start">Requisitos * (um por linha)</text>
+<rect x="104" y="561.0" width="712" height="90" rx="10" fill="#fff" stroke="#7A8983" stroke-width="1"/>
+<text x="118" y="588.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Cadastro de famílias · Geração de QR Code por família · Registro de retirada de cestas</text>
+<text x="104" y="684.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#16231F" text-anchor="start">Curso / área desejada *</text>
+<rect x="104" y="693.0" width="346" height="44" rx="10" fill="#fff" stroke="#7A8983" stroke-width="1"/>
+<text x="118" y="720.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Tecnologia da Informação</text>
+<path d="M422 711.0 l6 6 l6 -6" fill="none" stroke="#16231F" stroke-width="2"/>
+<text x="470" y="684.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#16231F" text-anchor="start">Tipo de problema</text>
+<rect x="470" y="693.0" width="346" height="44" rx="10" fill="#fff" stroke="#7A8983" stroke-width="1"/>
+<text x="484" y="720.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Sistema / Software</text>
+<path d="M788 711.0 l6 6 l6 -6" fill="none" stroke="#16231F" stroke-width="2"/>
+<text x="104" y="770.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#16231F" text-anchor="start">Dados disponíveis para a solução</text>
+<rect x="104" y="779.0" width="712" height="44" rx="10" fill="#fff" stroke="#7A8983" stroke-width="1"/>
+<text x="118" y="806.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Modelo da ficha de cadastro atual (sem dados pessoais)</text>
+<rect x="104" y="849.0" width="130" height="44" rx="10" fill="#0E5A52" stroke="#0E5A52" stroke-width="1"/>
+<text x="169.0" y="876.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Publicar</text>
+<rect x="246" y="849.0" width="130" height="44" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="311.0" y="876.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">Cancelar</text>
+<rect x="864" y="281.0" width="336" height="210" rx="14" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="884" y="313.0" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Se faltar algo</text>
+<rect x="884" y="329.0" width="296" height="82.6" rx="10" fill="#FBE0DD"/>
+<text x="898" y="356.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="700" fill="#6F130E" text-anchor="start">Campos obrigatórios pendentes:</text>
+<text x="898" y="376.3" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#6F130E" text-anchor="start">título, descrição do problema. Os</text>
+<text x="898" y="396.6" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#6F130E" text-anchor="start">dados já informados foram mantidos.</text>
+</svg>

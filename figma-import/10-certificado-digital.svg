@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="804" viewBox="0 0 1280 804">
+<title>Certificado digital (UC 11 / UC 12)</title>
+<rect width="1280" height="804" fill="#F4F5F1"/>
+<rect x="0" y="0" width="1280" height="112" rx="0" fill="#fff"/>
+<rect x="0" y="111" width="1280" height="1" rx="0" fill="#DDE2DB"/>
+<g id="Logo">
+<circle cx="98" cy="34" r="9" fill="none" stroke="#0E5A52" stroke-width="4"/>
+<circle cx="108" cy="34" r="9" fill="none" stroke="#E0A526" stroke-width="4"/>
+</g>
+<text x="128" y="43" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="26" font-weight="700" fill="#0E5A52" text-anchor="start">Elo</text>
+<text x="220" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">Ver como:</text>
+<rect x="292" y="16" width="70" height="36" rx="18" fill="#0E5A52" stroke="#0E5A52" stroke-width="1"/>
+<text x="327.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Aluno</text>
+<rect x="370" y="16" width="128" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="434.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Empresa / ONG</text>
+<rect x="506" y="16" width="180" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="596.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Professor Orientador</text>
+<rect x="694" y="16" width="187" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="787.5" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Recrutador / Terceiro</text>
+<rect x="920" y="18" width="144" height="34" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="992.0" y="40" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#0E5A52" text-anchor="middle">Notificações · 3</text>
+<rect x="1072" y="18" width="128" height="34" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="1136" y="40" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#0E5A52" text-anchor="middle">Reiniciar demo</text>
+<text x="160.5" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Mural de desafios</text>
+<text x="333.0" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Minhas candidaturas</text>
+<text x="483.0" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Meu projeto</text>
+<rect x="545" y="66" width="116" height="46" rx="10" fill="#F4F5F1" stroke="#DDE2DB" stroke-width="1"/>
+<rect x="544" y="100" width="118" height="14" rx="0" fill="#F4F5F1"/>
+<text x="603.0" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">Certificado</text>
+<text x="80" y="150" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="700" fill="#0E5A52" text-anchor="start" letter-spacing="0.7">UC 11 · UC 12 · RF8 · RF9 · ALUNO</text>
+<text x="80" y="190" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="34" font-weight="700" fill="#16231F" text-anchor="start">Meu certificado de impacto</text>
+<rect x="80" y="224" width="760" height="500" rx="14" fill="#fff" stroke="#0E5A52" stroke-width="2"/>
+<circle cx="455.0" cy="286" r="14" fill="none" stroke="#0E5A52" stroke-width="3"/>
+<circle cx="469.0" cy="286" r="14" fill="none" stroke="#E0A526" stroke-width="3"/>
+<text x="460.0" y="342" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="700" fill="#0E5A52" text-anchor="middle" letter-spacing="0.7">CERTIFICADO DE IMPACTO · PLATAFORMA ELO</text>
+<text x="460.0" y="400" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="36" font-weight="700" fill="#16231F" text-anchor="middle">Marina Costa</text>
+<text x="460.0" y="446" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="middle">concluiu com aprovação o desafio Painel de controle de doações,</text>
+<text x="460.0" y="470" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="middle">proposto por ONG Horta Viva, como parte do</text>
+<text x="460.0" y="494" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="middle">Trabalho de Conclusão de Curso.</text>
+<text x="460.0" y="536" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A6762" text-anchor="middle">Tecnologia da Informação · Matrícula 2024001234 · Emitido em 09/12/2026</text>
+<rect x="250.0" y="564" width="420" height="40" rx="8" fill="#DDEEEA"/>
+<text x="460.0" y="589" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#16231F" text-anchor="middle">Código de verificação: ELO-2026-7QK4-M9XD</text>
+<rect x="310.0" y="636" width="140" height="44" rx="10" fill="#0E5A52" stroke="#0E5A52" stroke-width="1"/>
+<text x="380.0" y="663.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Compartilhar</text>
+<rect x="464.0" y="636" width="140" height="44" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="534.0" y="663.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">Baixar PDF</text>
+<rect x="864" y="224" width="336" height="290" rx="14" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="888" y="258" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="700" fill="#0E5A52" text-anchor="start" letter-spacing="0.7">UC 12 · RF9</text>
+<text x="888" y="292" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="20" font-weight="700" fill="#16231F" text-anchor="start">Compartilhar certificado</text>
+<rect x="888" y="316" width="288" height="44" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="1032.0" y="343.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">Publicar no LinkedIn</text>
+<rect x="888" y="370" width="288" height="44" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="1032.0" y="397.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">Copiar link público</text>
+<text x="888" y="444" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">No produto real, o LinkedIn abre com</text>
+<text x="888" y="463.5" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">título, emissor e link de verificação</text>
+<text x="888" y="483.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">preenchidos.</text>
+</svg>

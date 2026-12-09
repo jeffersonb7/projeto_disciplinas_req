@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="940" viewBox="0 0 1280 940">
+<title>Selecionar candidato (UC 04)</title>
+<rect width="1280" height="940" fill="#F4F5F1"/>
+<rect x="0" y="0" width="1280" height="112" rx="0" fill="#fff"/>
+<rect x="0" y="111" width="1280" height="1" rx="0" fill="#DDE2DB"/>
+<g id="Logo">
+<circle cx="98" cy="34" r="9" fill="none" stroke="#0E5A52" stroke-width="4"/>
+<circle cx="108" cy="34" r="9" fill="none" stroke="#E0A526" stroke-width="4"/>
+</g>
+<text x="128" y="43" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="26" font-weight="700" fill="#0E5A52" text-anchor="start">Elo</text>
+<text x="220" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">Ver como:</text>
+<rect x="292" y="16" width="70" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="327.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Aluno</text>
+<rect x="370" y="16" width="128" height="36" rx="18" fill="#0E5A52" stroke="#0E5A52" stroke-width="1"/>
+<text x="434.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Empresa / ONG</text>
+<rect x="506" y="16" width="180" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="596.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Professor Orientador</text>
+<rect x="694" y="16" width="187" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="787.5" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Recrutador / Terceiro</text>
+<rect x="920" y="18" width="144" height="34" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="992.0" y="40" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#0E5A52" text-anchor="middle">Notificações · 1</text>
+<rect x="1072" y="18" width="128" height="34" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="1136" y="40" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#0E5A52" text-anchor="middle">Reiniciar demo</text>
+<rect x="80" y="66" width="131" height="46" rx="10" fill="#F4F5F1" stroke="#DDE2DB" stroke-width="1"/>
+<rect x="79" y="100" width="133" height="14" rx="0" fill="#F4F5F1"/>
+<text x="145.5" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">Meus desafios</text>
+<text x="265.5" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Workspace</text>
+<rect x="80" y="140" width="160" height="36" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="160.0" y="163.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">← Meus desafios</text>
+<text x="80" y="222" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="700" fill="#0E5A52" text-anchor="start" letter-spacing="0.7">UC 04 · RF10 · EMPRESA / ONG</text>
+<text x="80" y="260" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="32" font-weight="700" fill="#16231F" text-anchor="start">Candidatos: Painel de controle de doações</text>
+<rect x="80" y="286" width="1120" height="196" rx="14" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="104" y="324" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="19" font-weight="700" fill="#16231F" text-anchor="start">Marina Costa</text>
+<text x="104" y="346" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A6762" text-anchor="start">Tecnologia da Informação</text>
+<rect x="1108" y="308" width="68" height="24" rx="12" fill="#DCE9F7"/>
+<text x="1142.0" y="324" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="600" fill="#174A80" text-anchor="middle">Enviada</text>
+<text x="104" y="378" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Interesse:</text>
+<text x="180" y="378" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Já fiz a disciplina de Banco de Dados e quero aplicar no TCC um problema real de controle de estoque.</text>
+<text x="104" y="404" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Competências:</text>
+<text x="220" y="404" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Modelagem de dados, SQL, JavaScript e React.</text>
+<rect x="104" y="422" width="200" height="44" rx="10" fill="#0E5A52" stroke="#0E5A52" stroke-width="1"/>
+<text x="204.0" y="449.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Selecionar candidato</text>
+<rect x="316" y="422" width="120" height="44" rx="10" fill="#fff" stroke="#B3261E" stroke-width="1"/>
+<text x="376.0" y="449.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#B3261E" text-anchor="middle">Recusar</text>
+<rect x="80" y="498" width="1120" height="196" rx="14" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="104" y="536" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="19" font-weight="700" fill="#16231F" text-anchor="start">Rafael Lima</text>
+<text x="104" y="558" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A6762" text-anchor="start">Tecnologia da Informação</text>
+<rect x="1108" y="520" width="68" height="24" rx="12" fill="#DCE9F7"/>
+<text x="1142.0" y="536" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="600" fill="#174A80" text-anchor="middle">Enviada</text>
+<text x="104" y="590" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Interesse:</text>
+<text x="180" y="590" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Já atuei em projetos de controle de estoque e quero aplicar no meu TCC.</text>
+<text x="104" y="616" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Competências:</text>
+<text x="220" y="616" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Python, SQL, modelagem de dados.</text>
+<rect x="104" y="634" width="200" height="44" rx="10" fill="#0E5A52" stroke="#0E5A52" stroke-width="1"/>
+<text x="204.0" y="661.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Selecionar candidato</text>
+<rect x="316" y="634" width="120" height="44" rx="10" fill="#fff" stroke="#B3261E" stroke-width="1"/>
+<text x="376.0" y="661.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#B3261E" text-anchor="middle">Recusar</text>
+<rect x="80" y="710" width="1120" height="150" rx="14" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="104" y="748" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="19" font-weight="700" fill="#16231F" text-anchor="start">Beatriz Nunes</text>
+<text x="104" y="770" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A6762" text-anchor="start">Tecnologia da Informação</text>
+<rect x="987" y="732" width="189" height="24" rx="12" fill="#FBE0DD"/>
+<text x="1081.5" y="748" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="600" fill="#8F1C15" text-anchor="middle">Recusada pela organização</text>
+<text x="104" y="802" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Interesse:</text>
+<text x="180" y="802" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">Trabalho com voluntariado e conheço a rotina de ONGs.</text>
+<text x="104" y="828" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Competências:</text>
+<text x="220" y="828" font-family="Hanken Grotesk, Arial, sans-serif" font-size="15" font-weight="400" fill="#16231F" text-anchor="start">JavaScript, UX, levantamento de requisitos.</text>
+</svg>

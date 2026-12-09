@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1028" viewBox="0 0 1280 1028">
+<title>Workspace — quadro Kanban (UC 07)</title>
+<rect width="1280" height="1028" fill="#F4F5F1"/>
+<rect x="0" y="0" width="1280" height="112" rx="0" fill="#fff"/>
+<rect x="0" y="111" width="1280" height="1" rx="0" fill="#DDE2DB"/>
+<g id="Logo">
+<circle cx="98" cy="34" r="9" fill="none" stroke="#0E5A52" stroke-width="4"/>
+<circle cx="108" cy="34" r="9" fill="none" stroke="#E0A526" stroke-width="4"/>
+</g>
+<text x="128" y="43" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="26" font-weight="700" fill="#0E5A52" text-anchor="start">Elo</text>
+<text x="220" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">Ver como:</text>
+<rect x="292" y="16" width="70" height="36" rx="18" fill="#0E5A52" stroke="#0E5A52" stroke-width="1"/>
+<text x="327.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Aluno</text>
+<rect x="370" y="16" width="128" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="434.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Empresa / ONG</text>
+<rect x="506" y="16" width="180" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="596.0" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Professor Orientador</text>
+<rect x="694" y="16" width="187" height="36" rx="18" fill="#fff" stroke="#C8D0CB" stroke-width="1"/>
+<text x="787.5" y="39" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Recrutador / Terceiro</text>
+<rect x="920" y="18" width="144" height="34" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="992.0" y="40" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#0E5A52" text-anchor="middle">Notificações · 2</text>
+<rect x="1072" y="18" width="128" height="34" rx="10" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="1136" y="40" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#0E5A52" text-anchor="middle">Reiniciar demo</text>
+<text x="160.5" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Mural de desafios</text>
+<text x="333.0" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Minhas candidaturas</text>
+<rect x="425" y="66" width="116" height="46" rx="10" fill="#F4F5F1" stroke="#DDE2DB" stroke-width="1"/>
+<rect x="424" y="100" width="118" height="14" rx="0" fill="#F4F5F1"/>
+<text x="483.0" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">Meu projeto</text>
+<text x="603.0" y="94" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Certificado</text>
+<text x="80" y="150" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="700" fill="#0E5A52" text-anchor="start" letter-spacing="0.7">WORKSPACE A TRÊS · RN5</text>
+<text x="80" y="188" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="30" font-weight="700" fill="#16231F" text-anchor="start">Painel de controle de doações</text>
+<text x="80" y="214" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A6762" text-anchor="start">ONG Horta Viva · Aluno: Marina Costa · Orientador: Prof.ª Helena Rocha</text>
+<rect x="968" y="158" width="232" height="36" rx="10" fill="#fff" stroke="#B3261E" stroke-width="1"/>
+<text x="1084.0" y="181.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#B3261E" text-anchor="middle">Desistir / Reabrir desafio</text>
+<rect x="854" y="166" width="102" height="24" rx="12" fill="#FCEFD0"/>
+<text x="905.0" y="182" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="600" fill="#7A4E00" text-anchor="middle">Em andamento</text>
+<text x="172.0" y="264" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Mensagens e arquivos</text>
+<rect x="268" y="236" width="131" height="46" rx="10" fill="#F4F5F1" stroke="#DDE2DB" stroke-width="1"/>
+<rect x="267" y="270" width="133" height="14" rx="0" fill="#F4F5F1"/>
+<text x="333.5" y="264" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">Quadro Kanban</text>
+<text x="468.5" y="264" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#16231F" text-anchor="middle">Entrega final</text>
+<rect x="80" y="281" width="1120" height="1" rx="0" fill="#DDE2DB"/>
+<text x="80" y="316" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" font-weight="700" fill="#0E5A52" text-anchor="start" letter-spacing="0.7">UC 07 · RF6 · RNF1</text>
+<text x="790" y="316" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="600" fill="#16231F" text-anchor="start">Novo cartão</text>
+<rect x="868" y="298" width="240" height="40" rx="10" fill="#fff" stroke="#7A8983" stroke-width="1"/>
+<text x="882" y="323" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A6762" text-anchor="start">Ex.: Montar protótipo</text>
+<rect x="1118" y="301" width="82" height="36" rx="10" fill="#0E5A52" stroke="#0E5A52" stroke-width="1"/>
+<text x="1159.0" y="324.0" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Adicionar</text>
+<rect x="80" y="360" width="269" height="390" rx="14" fill="#E9ECE6"/>
+<rect x="94" y="380" width="10" height="10" rx="5" fill="#7A8983"/>
+<text x="112" y="390" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Escopo</text>
+<text x="176.4" y="390" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A6762" text-anchor="start">(2)</text>
+<rect x="92" y="406" width="245" height="100" rx="10" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="106" y="432" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="500" fill="#16231F" text-anchor="start">Reunião de alinhamento do</text>
+<text x="106" y="450.9" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="500" fill="#16231F" text-anchor="start">escopo</text>
+<rect x="106" y="466" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="124" y="486" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">←</text>
+<rect x="148" y="466" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="166" y="486" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">→</text>
+<rect x="92" y="518" width="245" height="100" rx="10" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="106" y="544" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="500" fill="#16231F" text-anchor="start">Definir indicadores do</text>
+<text x="106" y="562.9" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="500" fill="#16231F" text-anchor="start">relatório</text>
+<rect x="106" y="578" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="124" y="598" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">←</text>
+<rect x="148" y="578" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="166" y="598" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">→</text>
+<rect x="363" y="360" width="269" height="390" rx="14" fill="#E9ECE6"/>
+<rect x="377" y="380" width="10" height="10" rx="5" fill="#E0A526"/>
+<text x="395" y="390" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Desenvolvendo</text>
+<text x="518.2" y="390" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A6762" text-anchor="start">(3)</text>
+<rect x="375" y="406" width="245" height="100" rx="10" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="389" y="432" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="500" fill="#16231F" text-anchor="start">Levantar dados disponíveis</text>
+<rect x="389" y="466" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="407" y="486" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">←</text>
+<rect x="431" y="466" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="449" y="486" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">→</text>
+<rect x="375" y="518" width="245" height="100" rx="10" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="389" y="544" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="500" fill="#16231F" text-anchor="start">Modelar cadastro de doações</text>
+<rect x="389" y="578" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="407" y="598" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">←</text>
+<rect x="431" y="578" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="449" y="598" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">→</text>
+<rect x="375" y="630" width="245" height="100" rx="10" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="389" y="656" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="500" fill="#16231F" text-anchor="start">Protótipo das telas de</text>
+<text x="389" y="674.9" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="500" fill="#16231F" text-anchor="start">estoque</text>
+<rect x="389" y="690" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="407" y="710" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">←</text>
+<rect x="431" y="690" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="449" y="710" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">→</text>
+<rect x="646" y="360" width="269" height="390" rx="14" fill="#E9ECE6"/>
+<rect x="660" y="380" width="10" height="10" rx="5" fill="#2F6FB0"/>
+<text x="678" y="390" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Validação</text>
+<text x="767.6" y="390" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A6762" text-anchor="start">(1)</text>
+<rect x="658" y="406" width="245" height="100" rx="10" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="672" y="432" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="500" fill="#16231F" text-anchor="start">Relatório mensal em PDF</text>
+<rect x="672" y="466" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="690" y="486" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">←</text>
+<rect x="714" y="466" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="732" y="486" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">→</text>
+<rect x="929" y="360" width="269" height="390" rx="14" fill="#E9ECE6"/>
+<rect x="943" y="380" width="10" height="10" rx="5" fill="#1F7A4D"/>
+<text x="961" y="390" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Concluído</text>
+<text x="1050.6" y="390" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A6762" text-anchor="start">(1)</text>
+<rect x="941" y="406" width="245" height="100" rx="10" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="955" y="432" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="500" fill="#16231F" text-anchor="start">Plano de trabalho aprovado</text>
+<rect x="955" y="466" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="973" y="486" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">←</text>
+<rect x="997" y="466" width="36" height="30" rx="8" fill="#fff" stroke="#0E5A52" stroke-width="1"/>
+<text x="1015" y="486" font-family="Hanken Grotesk, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E5A52" text-anchor="middle">→</text>
+<rect x="80" y="778" width="1120" height="170" rx="14" fill="#fff" stroke="#DDE2DB" stroke-width="1"/>
+<text x="104" y="812" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="15" font-weight="700" fill="#16231F" text-anchor="start">Histórico de movimentações</text>
+<text x="104" y="840" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">09:58 · Aluno moveu “Relatório mensal em PDF” para Validação</text>
+<text x="104" y="864" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">09:44 · Empresa / ONG criou “Protótipo das telas de estoque”</text>
+<text x="104" y="888" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">09:31 · Aluno moveu “Plano de trabalho aprovado” para Concluído</text>
+<text x="104" y="912" font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" font-weight="400" fill="#5A6762" text-anchor="start">09:02 · Workspace criado</text>
+</svg>
